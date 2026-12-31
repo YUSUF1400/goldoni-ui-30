@@ -1189,6 +1189,25 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
 
+/* --------------------------------------------------------------------------
+   تعاملات پویا — وضعیت‌های نسخهٔ ۱.۱
+   -------------------------------------------------------------------------- */
+.screen [hidden] { display: none !important; }
+.promo-msg { font-size: 10.5px; margin-top: 6px; padding: 0 4px; line-height: 1.7; font-weight: 500; }
+.promo-msg.bad { color: var(--danger); }
+.promo-msg.ok { color: var(--green-2); }
+.field-hint.ok { color: var(--green-2); font-weight: 600; }
+.field-hint.bad { color: var(--danger); font-weight: 600; }
+input.otp-box { text-align: center; padding: 0; font-family: inherit; outline: none; appearance: none; -webkit-appearance: none; caret-color: var(--green); }
+input.otp-box:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(35,91,69,.11); }
+.otp-timer-row .btn-text.disabled { pointer-events: auto; }
+.icon-btn.heart-toggle.on { color: var(--terra); }
+.icon-btn.heart-toggle.on .icon { fill: currentColor; }
+.chip-removed { display: none !important; }
+.toast { white-space: normal; text-align: center; line-height: 1.7; width: max-content; max-width: calc(100% - 36px); }
+.size-pill, .color-pill, .chip, .time-pill, .radio-row, .sort-btn, .orders-tabs .chip { -webkit-tap-highlight-color: transparent; }
+.chip:focus-visible, .size-pill:focus-visible, .color-pill:focus-visible, .sort-btn:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
+
   </style>
 </head>
 <body class="standalone">
@@ -1270,20 +1289,20 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
     <div class="scroll">
       <div class="row between">
         <h2 class="search-title" style="margin:0">جست‌وجوهای اخیر</h2>
-        <button type="button" class="btn-text" data-toast="تاریخچهٔ جست‌وجو پاک شد">پاک کردن همه</button>
+        <button type="button" class="btn-text" data-clear-history>پاک کردن همه</button>
       </div>
       <div class="search-history" style="margin-top:4px"><div class="history-row">
           <a class="row grow" href="16-search-results.html" data-goto="16-search-results" style="gap:9px;min-height:44px"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg><span>زاموفیلیا</span></a>
-          <button type="button" class="btn-x" data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          <button type="button" class="btn-x" data-remove-row data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
         </div><div class="history-row">
           <a class="row grow" href="16-search-results.html" data-goto="16-search-results" style="gap:9px;min-height:44px"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg><span>گلدان سفالی</span></a>
-          <button type="button" class="btn-x" data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          <button type="button" class="btn-x" data-remove-row data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
         </div><div class="history-row">
           <a class="row grow" href="16-search-results.html" data-goto="16-search-results" style="gap:9px;min-height:44px"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg><span>کاکتوس</span></a>
-          <button type="button" class="btn-x" data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          <button type="button" class="btn-x" data-remove-row data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
         </div><div class="history-row">
           <a class="row grow" href="16-search-results.html" data-goto="16-search-results" style="gap:9px;min-height:44px"><svg class="icon " aria-hidden="true"><use href="#i-clock"></use></svg><span>خاک برگ</span></a>
-          <button type="button" class="btn-x" data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          <button type="button" class="btn-x" data-remove-row data-toast="از تاریخچه حذف شد" aria-label="حذف"><svg class="icon sm" aria-hidden="true"><use href="#i-x"></use></svg></button>
         </div></div>
       <h2 class="search-title">پرتکرارترین جست‌وجوها</h2>
       <div class="trend-tags"><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">پتوس نئون</a><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">سانسوریا</a><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">مونسترا</a><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">گلدان سرامیکی</a><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">کود مایع</a><a class="trend-tag" href="16-search-results.html" data-goto="16-search-results">آبپاش برنجی</a></div>
@@ -1307,13 +1326,158 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
       </div>
     </div><div class="home-bar"></div>
 </main>
-<script>
-/* گُلدونی — رفتارهای کوچک پروتوتایپ */
-(function () {
-  var toastTimer = null;
 
+<script>
+/* گُلدونی — رفتارهای تعاملی پروتوتایپ */
+(function () {
+  'use strict';
+
+  var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+  var ASSETS = window.__GOLDONI_ASSETS || {};
+  var CART_KEY = 'goldoni.cart.v1';
+  var WISH_KEY = 'goldoni.wishlist.v1';
+  var LAST_ORDER_KEY = 'goldoni.lastOrder.v1';
+  var SHIPPING = 49000;
+  var FREE_SHIPPING_FROM = 1000000;
+  var MAX_QTY = 10;
+  var ORDER_CODE = 'GD-۱۴۰۵-۲۸۴۱';
+
+  /* ------------------------------ helpers ------------------------------ */
+  function faDigits(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; });
+  }
+  function faInt(n) {
+    var s = String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    return faDigits(s);
+  }
+  function enDigits(s) {
+    return String(s == null ? '' : s)
+      .replace(/[۰-۹]/g, function (d) { return String(FA_DIGITS.indexOf(d)); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+  }
+  function money(n) { return faInt(n) + ' تومان'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function iconSvg(name, cls) {
+    return '<svg class="icon ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  }
+  function assetSrc(file) {
+    if (file && String(file).indexOf('data:') === 0) return file;
+    if (ASSETS && ASSETS[file]) return ASSETS[file];
+    return 'assets/' + file;
+  }
+
+  /* ------------------------------ storage ------------------------------ */
+  var memStore = {};
+  var storageOK = (function () {
+    try { localStorage.setItem('__g_t', '1'); localStorage.removeItem('__g_t'); return true; } catch (e) { return false; }
+  })();
+  function storeGet(k) {
+    if (storageOK) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; } }
+    return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+  }
+  function storeSet(k, v) {
+    memStore[k] = v;
+    if (storageOK) { try { localStorage.setItem(k, v); } catch (e) {} }
+  }
+
+  /* ------------------------------ catalog ------------------------------ */
+  var CATALOG = {
+    'ficus': {
+      name: 'فیکوس الاستیکا', img: 'plant-ficus.webp',
+      sizes: [
+        { key: '12', label: '۱۲ سانتی‌متر', price: 565000, old: 650000 },
+        { key: '16', label: '۱۶ سانتی‌متر', price: 685000, old: 790000 },
+        { key: '20', label: '۲۰ سانتی‌متر', price: 845000, old: 975000 }
+      ]
+    },
+    'ficus-lyrata': { name: 'فیکوس لیراتا', img: 'plant-ficus.webp', price: 740000, opt: 'گیاه آپارتمانی · سایز ۱۶ سانتی‌متر' },
+    'monstera': { name: 'برگ انجیری مونسترا', img: 'plant-monstera.webp', price: 890000, opt: 'گیاه آپارتمانی · سایز ۱۶ سانتی‌متر' },
+    'pothos': { name: 'پتوس نئون', img: 'plant-pothos.webp', price: 185000, opt: 'گیاه رونده · سایز ۱۲ سانتی‌متر' },
+    'sansevieria': { name: 'سانسوریا شمشیری', img: 'plant-sansevieria.webp', price: 310000, opt: 'گیاه مقاوم · سایز ۱۴ سانتی‌متر' },
+    'zamiifolia': { name: 'زاموفیلیا مشکی', img: 'plant-zamiifolia.webp', price: 420000, opt: 'مقاوم به کم‌نور · سایز ۱۶ سانتی‌متر' },
+    'soil': { name: 'خاک کاکتوس و ساکولنت', img: 'soil-cactus.webp', price: 98000, opt: 'کیسهٔ ۲ کیلوگرمی' },
+    'pot': { name: 'گلدان سفالی دست‌ساز', img: 'pot-terracotta.webp', price: 145000, opt: 'سایز ۱۴ سانتی‌متر' },
+    'ceramic': { name: 'ست گلدان سرامیکی', img: 'pot-ceramic.webp', price: 320000, opt: 'ست ۳ تکه' }
+  };
+  var PROMOS = { GOL10: 10, GOLDONI10: 10, BAHAR: 10 };
+
+  /* ------------------------------ state ------------------------------ */
+  function defaultCart() {
+    return {
+      promo: 'GOL10',
+      items: [
+        { key: 'ficus|16|سفالی', id: 'ficus', size: '16', color: 'سفالی', name: 'فیکوس الاستیکا', img: 'plant-ficus.webp', price: 685000, qty: 1, opt: 'گلدان سفالی · سایز ۱۶ سانتی‌متر' },
+        { key: 'soil', id: 'soil', name: 'خاک کاکتوس و ساکولنت', img: 'soil-cactus.webp', price: 98000, qty: 1, opt: 'کیسهٔ ۲ کیلوگرمی' }
+      ]
+    };
+  }
+  function sanitizeCart(c) {
+    c.items = (c.items || []).filter(function (it) { return it && it.name; }).map(function (it) {
+      it.qty = Math.max(1, Math.min(MAX_QTY, parseInt(it.qty, 10) || 1));
+      it.price = parseInt(it.price, 10) || 0;
+      if (!it.key) it.key = it.id || it.name;
+      if (!it.img) it.img = (CATALOG[it.id] && CATALOG[it.id].img) || 'plant-ficus.webp';
+      return it;
+    });
+    c.promo = c.promo ? String(c.promo).toUpperCase() : null;
+    if (c.promo && !Object.prototype.hasOwnProperty.call(PROMOS, c.promo)) c.promo = null;
+    return c;
+  }
+  function loadCart() {
+    var raw = storeGet(CART_KEY);
+    if (raw) {
+      try {
+        var c = JSON.parse(raw);
+        if (c && Array.isArray(c.items)) return sanitizeCart(c);
+      } catch (e) {}
+    }
+    return defaultCart();
+  }
+  var cart = loadCart();
+  function saveCart() { storeSet(CART_KEY, JSON.stringify(cart)); }
+
+  function cartTotals(c) {
+    c = c || cart;
+    var subtotal = 0, count = 0;
+    c.items.forEach(function (it) { subtotal += it.price * it.qty; count += it.qty; });
+    var pct = c.promo ? (PROMOS[c.promo] || 0) : 0;
+    var discount = Math.round(subtotal * pct / 100);
+    var after = subtotal - discount;
+    var shipping = (after >= FREE_SHIPPING_FROM || count === 0) ? 0 : SHIPPING;
+    return { subtotal: subtotal, count: count, lines: c.items.length, pct: pct, discount: discount, after: after, shipping: shipping, total: after + shipping };
+  }
+  function findItem(key) {
+    for (var i = 0; i < cart.items.length; i++) if (cart.items[i].key === key) return cart.items[i];
+    return null;
+  }
+
+  var wish = loadWish();
+  function defaultWish() { return ['monstera', 'pothos']; }
+  function loadWish() {
+    var raw = storeGet(WISH_KEY);
+    if (raw) {
+      try { var w = JSON.parse(raw); if (Array.isArray(w)) return w; } catch (e) {}
+    }
+    return defaultWish();
+  }
+  function saveWish() { storeSet(WISH_KEY, JSON.stringify(wish)); }
+
+  function loadLastOrder() {
+    var raw = storeGet(LAST_ORDER_KEY);
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); if (o && typeof o.total === 'number') return o; } catch (e) {}
+    return null;
+  }
+
+  /* ------------------------------ toast & nav ------------------------------ */
+  var toastTimer = null;
+  function activeScreen() {
+    return document.getElementById('live-screen') || document.querySelector('main.screen[data-screen]') || document.querySelector('.screen');
+  }
   function showToast(message, host) {
-    var scope = host || document.querySelector('.screen') || document.body;
+    var scope = host || activeScreen() || document.body;
     var el = scope.querySelector(':scope > .toast');
     if (!el) {
       el = document.createElement('div');
@@ -1323,7 +1487,7 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
     el.textContent = message;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
   window.__goldoniToast = showToast;
 
@@ -1337,9 +1501,709 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
     }
     /*STANDALONE_NAV_END*/
   }
+  function redirectTo(target) {
+    if (window.__goldoniGo) {
+      window.__goldoniGo(target);
+    }
+    /*STANDALONE_NAV_START*/
+    else if (window.location && window.location.href.indexOf(target + '.html') === -1) {
+      window.location.replace(target + '.html');
+    }
+    /*STANDALONE_NAV_END*/
+  }
 
+  /* ------------------------------ cart rendering ------------------------------ */
+  var promoFeedback = null;
+
+  function cartItemHTML(it) {
+    return '<div class="cart-item" data-key="' + esc(it.key) + '">' +
+      '<div class="cart-thumb"><img src="' + assetSrc(it.img) + '" alt="' + esc(it.name) + '"></div>' +
+      '<div class="cart-info"><h3>' + esc(it.name) + '</h3>' +
+      '<span class="cart-opt">' + esc(it.opt || '') + '</span>' +
+      '<div class="cart-bottom"><div class="qty">' +
+      '<button type="button" data-qty="-1" aria-label="کاهش تعداد">' + iconSvg('minus', 'sm') + '</button>' +
+      '<span>' + faDigits(it.qty) + '</span>' +
+      '<button type="button" data-qty="1" aria-label="افزایش تعداد">' + iconSvg('plus', 'sm') + '</button>' +
+      '</div><span class="price">' + faInt(it.price * it.qty) + ' <small>تومان</small></span></div></div>' +
+      '<button type="button" class="cart-trash" data-cart-remove aria-label="حذف کالا">' + iconSvg('trash') + '</button>' +
+      '</div>';
+  }
+
+  function promoHTML(t) {
+    var msg = '';
+    if (promoFeedback) {
+      msg = '<div class="promo-msg ' + (promoFeedback.bad ? 'bad' : 'ok') + '">' + esc(promoFeedback.text) + '</div>';
+    }
+    var applied = '';
+    if (cart.promo) {
+      applied = '<div class="promo-applied">' +
+        '<span class="row gap-8">' + iconSvg('check-circle') + ' کد تخفیف <b style="direction:ltr;letter-spacing:.4px">' + esc(cart.promo) + '</b> اعمال شد</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:6px">−' + money(t.discount) + ' <button type="button" class="btn-text" style="min-height:26px;color:var(--green);padding:0" data-promo-remove aria-label="حذف کد تخفیف">' + iconSvg('x', 'xs') + '</button></span>' +
+        '</div>';
+    }
+    var row = '<div class="promo-row"><div class="input-wrap">' + iconSvg('tag') +
+      '<input class="input" id="promo-code" type="text" placeholder="کد تخفیف (مثلاً GOLDONI10)" style="direction:ltr;text-align:right" autocomplete="off">' +
+      '</div><button type="button" class="btn btn-primary" data-promo-apply>اعمال</button></div>';
+    return row + msg + applied;
+  }
+
+  function summaryHTML(t, totalLabel, wrapStyle, c) {
+    c = c || cart;
+    var rows = '<div class="summary-row"><span>جمع کالاها (' + faDigits(t.count) + ' مورد)</span><strong>' + money(t.subtotal) + '</strong></div>';
+    if (t.discount > 0) {
+      rows += '<div class="summary-row discount"><span>تخفیف کد ' + esc(c.promo) + '</span><strong>−' + money(t.discount) + '</strong></div>';
+    }
+    rows += '<div class="summary-row"><span>هزینه ارسال</span><strong>' + (t.shipping === 0 ? 'رایگان' : money(t.shipping)) + '</strong></div>';
+    rows += '<div class="summary-row summary-total"><span>' + totalLabel + '</span><strong>' + money(t.total) + '</strong></div>';
+    return '<div class="summary"' + (wrapStyle || '') + '>' + rows + '</div>';
+  }
+
+  function shipHTML(t) {
+    if (t.count === 0) return '';
+    if (t.after >= FREE_SHIPPING_FROM) {
+      return '<p><span>ارسال رایگان فعال شد</span><span>۱۰۰٪</span></p><div class="track"><i style="width:100%"></i></div>';
+    }
+    var rem = FREE_SHIPPING_FROM - t.after;
+    var pct = Math.min(100, Math.round(t.after / FREE_SHIPPING_FROM * 100));
+    return '<p><span>' + money(rem) + ' تا ارسال رایگان</span><span>' + faDigits(pct) + '٪</span></p><div class="track"><i style="width:' + pct + '%"></i></div>';
+  }
+
+  function renderCartScreen(scope) {
+    scope = scope || activeScreen();
+    if (!scope) return;
+    var list = scope.querySelector('[data-cart-list]');
+    if (!list) return;
+    var t = cartTotals();
+    if (t.count === 0) { redirectTo('22-cart-empty'); return; }
+    list.innerHTML = cart.items.map(cartItemHTML).join('');
+    var promo = scope.querySelector('[data-cart-promo]');
+    if (promo) promo.innerHTML = promoHTML(t);
+    var sum = scope.querySelector('[data-cart-summary]');
+    if (sum) sum.innerHTML = summaryHTML(t, 'مبلغ قابل پرداخت', '', cart);
+    var ship = scope.querySelector('[data-cart-ship]');
+    if (ship) ship.innerHTML = shipHTML(t);
+    var sub = scope.querySelector('[data-cart-subtitle]');
+    if (sub) sub.textContent = faDigits(t.count) + ' کالا';
+    var cta = scope.querySelector('[data-cart-cta]');
+    if (cta) cta.textContent = money(t.total);
+    updateBadges(scope);
+  }
+
+  function showPromoMsg(scope, text, bad) {
+    promoFeedback = { text: text, bad: bad };
+    var host = scope.querySelector('[data-cart-promo]');
+    if (!host) return;
+    var el = host.querySelector('.promo-msg');
+    if (!el) {
+      el = document.createElement('div');
+      host.appendChild(el);
+    }
+    el.className = 'promo-msg ' + (bad ? 'bad' : 'ok');
+    el.textContent = text;
+  }
+
+  function applyPromo(scope, raw) {
+    var code = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!code) {
+      showPromoMsg(scope, 'کد تخفیف را وارد کن', true);
+      showToast('کد تخفیف را وارد کن');
+      return;
+    }
+    if (!Object.prototype.hasOwnProperty.call(PROMOS, code)) {
+      showPromoMsg(scope, 'کد «' + code + '» معتبر نیست یا منقضی شده. کدهای فعال: GOLDONI10، BAHAR، GOL10', true);
+      showToast('کد تخفیف نامعتبر است');
+      return;
+    }
+    cart.promo = code;
+    promoFeedback = { text: 'کد تخفیف ' + code + ' اعمال شد؛ ' + faDigits(PROMOS[code]) + '٪ تخفیف', bad: false };
+    saveCart();
+    renderCartScreen(scope);
+    showToast('کد تخفیف اعمال شد');
+  }
+
+  function changeQty(key, delta) {
+    var it = findItem(key);
+    if (!it) return;
+    var next = it.qty + delta;
+    if (next < 1) { removeCartItem(key); return; }
+    if (next > MAX_QTY) { showToast('حداکثر ۱۰ عدد از هر کالا'); return; }
+    it.qty = next;
+    saveCart();
+    renderCartScreen();
+  }
+  function removeCartItem(key) {
+    var idx = -1;
+    for (var i = 0; i < cart.items.length; i++) if (cart.items[i].key === key) idx = i;
+    if (idx < 0) return;
+    var name = cart.items[idx].name;
+    cart.items.splice(idx, 1);
+    saveCart();
+    if (cart.items.length === 0) {
+      cart.promo = null;
+      promoFeedback = null;
+      saveCart();
+      updateBadges(activeScreen());
+      redirectTo('22-cart-empty');
+      return;
+    }
+    renderCartScreen();
+    showToast(name + ' از سبد حذف شد');
+  }
+
+  function addSimpleItem(id, qty) {
+    var cat = CATALOG[id];
+    if (!cat) return false;
+    var found = findItem(id);
+    if (found) { found.qty = Math.min(MAX_QTY, found.qty + qty); }
+    else {
+      cart.items.push({ key: id, id: id, name: cat.name, img: cat.img, price: cat.price, qty: qty, opt: cat.opt || '' });
+    }
+    return true;
+  }
+
+  function updateBadges(scope) {
+    var n = cartTotals().count;
+    var root = (scope && scope.querySelectorAll) ? scope : document;
+    root.querySelectorAll('.nav-badge').forEach(function (b) {
+      if (n > 0) { b.textContent = faDigits(n); b.style.display = ''; }
+      else { b.textContent = ''; b.style.display = 'none'; }
+    });
+  }
+
+  /* ------------------------------ wishlist ------------------------------ */
+  function syncHearts(scope) {
+    scope.querySelectorAll('.heart-btn[data-wish-id], .heart-toggle[data-wish-id]').forEach(function (b) {
+      var id = b.getAttribute('data-wish-id');
+      var on = wish.indexOf(id) >= 0;
+      b.classList.toggle('active', on);
+      if (b.classList.contains('heart-toggle')) b.classList.toggle('on', on);
+      var svg = b.querySelector('svg');
+      if (svg) svg.classList.toggle('filled', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggleWish(id) {
+    var i = wish.indexOf(id);
+    var added = i < 0;
+    if (added) wish.push(id); else wish.splice(i, 1);
+    saveWish();
+    document.querySelectorAll('.heart-btn[data-wish-id="' + id + '"], .heart-toggle[data-wish-id="' + id + '"]').forEach(function (b) {
+      b.classList.toggle('active', added);
+      if (b.classList.contains('heart-toggle')) b.classList.toggle('on', added);
+      var svg = b.querySelector('svg');
+      if (svg) svg.classList.toggle('filled', added);
+      b.setAttribute('aria-pressed', added ? 'true' : 'false');
+    });
+    updateWishlistNote(activeScreen());
+    showToast(added ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
+  }
+  function updateWishlistNote(scope) {
+    if (!scope) return;
+    var n = wish.length;
+    scope.querySelectorAll('[data-bind="wish-note"]').forEach(function (el) {
+      el.textContent = n > 0 ? (faDigits(n) + ' گیاه رو برای خرید بعدی ذخیره کرده‌ای') : 'هنوز گیاهی رو برای خرید بعدی ذخیره نکرده‌ای';
+    });
+    scope.querySelectorAll('[data-bind="wish-stat"]').forEach(function (el) { el.textContent = faDigits(n); });
+    scope.querySelectorAll('[data-bind="wish-count-hint"]').forEach(function (el) { el.textContent = n > 0 ? (faDigits(n) + ' مورد') : 'خالی'; });
+  }
+  function addAllWish(scope) {
+    var cards = Array.prototype.slice.call(scope.querySelectorAll('.wishlist-grid .product-card'));
+    var added = 0;
+    cards.forEach(function (card) {
+      var heart = card.querySelector('.heart-btn');
+      if (heart && !heart.classList.contains('active')) return;
+      var id = card.getAttribute('data-product-id');
+      if (id && addSimpleItem(id, 1)) added++;
+    });
+    if (!added) { showToast('گیاهی در علاقه‌مندی‌ها نیست'); return; }
+    saveCart();
+    updateBadges(scope);
+    showToast('علاقه‌مندی‌ها به سبد خرید اضافه شد');
+    goTo('21-cart');
+  }
+
+  /* ------------------------------ product detail ------------------------------ */
+  function pdSelected(scope) {
+    var sizeBtn = scope.querySelector('.size-pill.on');
+    var colorBtn = scope.querySelector('.color-pill.on');
+    var qtyEl = scope.querySelector('[data-pd-qty]');
+    var qty = qtyEl ? (parseInt(enDigits(qtyEl.textContent), 10) || 1) : 1;
+    var price = sizeBtn ? parseInt(sizeBtn.getAttribute('data-price'), 10) : 685000;
+    var old = sizeBtn ? parseInt(sizeBtn.getAttribute('data-old'), 10) : 790000;
+    return {
+      price: price, old: old,
+      size: sizeBtn ? sizeBtn.getAttribute('data-size') : '16',
+      sizeLabel: sizeBtn ? sizeBtn.textContent.trim() : '۱۶ سانتی‌متر',
+      color: colorBtn ? colorBtn.getAttribute('data-color') : 'سفالی',
+      qty: qty
+    };
+  }
+  function syncPdPrice(scope) {
+    var sel = pdSelected(scope);
+    var p = scope.querySelector('[data-pd-price]');
+    if (p) p.textContent = faInt(sel.price);
+    var o = scope.querySelector('[data-pd-old]');
+    if (o) o.textContent = sel.old ? (faInt(sel.old) + ' تومان') : '';
+    var q = scope.querySelector('[data-pd-qty]');
+    if (q) q.textContent = faDigits(sel.qty);
+  }
+  function addToCartFromDetail(scope) {
+    var sel = pdSelected(scope);
+    var key = 'ficus|' + sel.size + '|' + sel.color;
+    var found = findItem(key);
+    if (found) {
+      found.qty = Math.min(MAX_QTY, found.qty + sel.qty);
+      found.price = sel.price;
+    } else {
+      cart.items.push({
+        key: key, id: 'ficus', size: sel.size, color: sel.color,
+        name: 'فیکوس الاستیکا', img: 'plant-ficus.webp',
+        price: sel.price, qty: Math.min(MAX_QTY, sel.qty),
+        opt: 'گلدان ' + sel.color + ' · سایز ' + sel.sizeLabel
+      });
+    }
+    saveCart();
+    updateBadges(scope);
+    showToast('به سبد خرید اضافه شد — ' + sel.sizeLabel + '، ' + faDigits(sel.qty) + ' عدد');
+    goTo('21-cart');
+  }
+
+  /* ------------------------------ checkout & order ------------------------------ */
+  var checkoutChoice = { time: 0, pay: 0 };
+
+  function hydrateCheckout(scope) {
+    var t = cartTotals();
+    if (t.count === 0) { redirectTo('22-cart-empty'); return; }
+    var sum = scope.querySelector('[data-checkout-summary]');
+    if (sum) sum.innerHTML = summaryHTML(t, 'مبلغ قابل پرداخت', ' style="margin-top:15px"', cart);
+    var label = scope.querySelector('[data-pay-label]');
+    if (label) label.textContent = 'پرداخت و ثبت سفارش · ' + money(t.total);
+    var times = scope.querySelectorAll('.time-pill');
+    times.forEach(function (el, i) { el.classList.toggle('on', i === checkoutChoice.time); });
+    var radios = scope.querySelectorAll('.radio-row');
+    radios.forEach(function (el, i) { el.classList.toggle('on', i === checkoutChoice.pay); });
+  }
+
+  function timePillText(pill) {
+    var sm = pill.querySelector('small');
+    var smTxt = sm ? sm.textContent.trim() : '';
+    var clone = pill.cloneNode(true);
+    var smc = clone.querySelector('small');
+    if (smc) smc.parentNode.removeChild(smc);
+    return clone.textContent.trim() + (smTxt ? '، ' + smTxt : '');
+  }
+
+  function buildOrder(scope, t) {
+    var timeTxt = 'امروز، ۱۶ تا ۲۰';
+    var pill = scope.querySelector('.time-pill.on');
+    if (pill) timeTxt = timePillText(pill);
+    var addrEl = scope.querySelector('.address-card p');
+    var address = 'بیرجند، خیابان معلم، کوچهٔ ۱۲، پلاک ۸، واحد ۲';
+    if (addrEl) address = String(addrEl.textContent).split('شماره تماس')[0].trim();
+    var payEl = scope.querySelector('.radio-row.on .radio-copy strong');
+    var payMethod = payEl ? payEl.textContent.trim() : 'پرداخت اینترنتی';
+    return {
+      code: ORDER_CODE, date: 'امروز، ۱۰ دی ۱۴۰۵',
+      total: t.total, subtotal: t.subtotal, discount: t.discount, shipping: t.shipping,
+      promo: cart.promo, count: t.count, items: JSON.parse(JSON.stringify(cart.items)),
+      time: timeTxt, address: address, payMethod: payMethod
+    };
+  }
+
+  function payOrder(scope) {
+    scope = scope || activeScreen();
+    var t = cartTotals();
+    if (t.count === 0) { redirectTo('22-cart-empty'); return; }
+    var order = buildOrder(scope, t);
+    storeSet(LAST_ORDER_KEY, JSON.stringify(order));
+    cart = { items: [], promo: null };
+    promoFeedback = null;
+    saveCart();
+    updateBadges(scope);
+    showToast('پرداخت با موفقیت انجام شد');
+    goTo('24-payment-success');
+  }
+
+  function setBind(scope, key, value) {
+    scope.querySelectorAll('[data-bind="' + key + '"]').forEach(function (el) { el.textContent = value; });
+  }
+
+  function hydrateSuccess(scope) {
+    var order = loadLastOrder();
+    var t = cartTotals();
+    if (!order && t.count === 0) return;
+    var total = order ? order.total : t.total;
+    var code = order ? order.code : ORDER_CODE;
+    setBind(scope, 'paid-amount', money(total));
+    setBind(scope, 'tracking-code', code);
+    if (order) {
+      if (order.time) setBind(scope, 'order-time', order.time);
+      if (order.address) setBind(scope, 'order-address', order.address);
+      if (order.payMethod) setBind(scope, 'order-payment', order.payMethod);
+    }
+    var copyBtn = scope.querySelector('[data-copy-bind]');
+    if (copyBtn) copyBtn.setAttribute('data-copy', code);
+  }
+
+  function hydrateOrders(scope) {
+    var order = loadLastOrder();
+    if (order) {
+      var first = scope.querySelector('.order-card[data-order-status="current"]');
+      if (first) {
+        var tot = first.querySelector('.order-total strong');
+        if (tot) tot.innerHTML = faInt(order.total) + ' <small style="font-weight:400;color:var(--muted)">تومان</small>';
+        var foot = first.querySelector('[data-order-foot]');
+        if (foot && order.time) foot.textContent = 'تحویل ' + order.time;
+      }
+    }
+    applyOrderFilter(scope, ordersFilter);
+  }
+  var ordersFilter = 'all';
+  function applyOrderFilter(scope, filter) {
+    ordersFilter = filter || 'all';
+    scope.querySelectorAll('.orders-tabs [data-order-filter]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-order-filter') === ordersFilter);
+    });
+    scope.querySelectorAll('.order-card').forEach(function (c) {
+      var st = c.getAttribute('data-order-status');
+      c.hidden = !(ordersFilter === 'all' || st === ordersFilter);
+    });
+  }
+
+  function hydrateOrderDetail(scope) {
+    var order = loadLastOrder();
+    if (!order) return;
+    setBind(scope, 'order-code', order.code);
+    setBind(scope, 'order-items-count', faDigits(order.count));
+    if (order.time) setBind(scope, 'order-time', order.time);
+    if (order.address) setBind(scope, 'order-address', order.address);
+    var host = scope.querySelector('[data-order-items]');
+    if (host) {
+      host.innerHTML = order.items.map(function (it) {
+        return '<div class="order-line-item">' +
+          '<span class="cart-thumb"><img src="' + assetSrc(it.img) + '" alt="' + esc(it.name) + '"></span>' +
+          '<div class="info"><strong>' + esc(it.name) + '</strong><small>' + esc(it.opt || '') + ' × ' + faDigits(it.qty) + '</small></div>' +
+          '<span class="line-price">' + faInt(it.price * it.qty) + '</span></div>';
+      }).join('');
+    }
+    var sum = scope.querySelector('[data-order-summary]');
+    if (sum) {
+      var rows = '<div class="summary-row"><span>جمع کالاها</span><strong>' + money(order.subtotal) + '</strong></div>';
+      if (order.discount > 0) {
+        rows += '<div class="summary-row discount"><span>تخفیف کد ' + esc(order.promo) + '</span><strong>−' + money(order.discount) + '</strong></div>';
+      }
+      rows += '<div class="summary-row"><span>هزینه ارسال</span><strong>' + (order.shipping === 0 ? 'رایگان' : money(order.shipping)) + '</strong></div>';
+      rows += '<div class="summary-row summary-total"><span>مبلغ پرداختی</span><strong>' + money(order.total) + '</strong></div>';
+      sum.innerHTML = rows;
+    }
+  }
+
+  /* ------------------------------ OTP ------------------------------ */
+  function paintOtpTimer(scope, timerEl) {
+    var until = parseInt(timerEl.getAttribute('data-until'), 10) || 0;
+    var remain = Math.max(0, Math.round((until - Date.now()) / 1000));
+    var resend = scope ? scope.querySelector('[data-otp-resend]') : null;
+    if (remain > 0) {
+      var m = Math.floor(remain / 60), s = remain % 60;
+      timerEl.textContent = faDigits((m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s));
+      if (resend) resend.classList.add('disabled');
+    } else {
+      timerEl.textContent = '۰۰:۰۰';
+      var lt = scope ? scope.querySelector('[data-otp-label-text]') : null;
+      if (lt) lt.textContent = 'مهلت ارسال مجدد تمام شد';
+      if (resend) resend.classList.remove('disabled');
+    }
+  }
+  function initOtp(scope) {
+    var timerEl = scope.querySelector('[data-otp-timer]');
+    if (timerEl && !timerEl.getAttribute('data-until')) {
+      timerEl.setAttribute('data-until', String(Date.now() + 102000));
+    }
+    if (timerEl) paintOtpTimer(scope, timerEl);
+    var resend = scope.querySelector('[data-otp-resend]');
+    if (resend) resend.classList.add('disabled');
+  }
+  function otpResend(scope) {
+    var timerEl = scope.querySelector('[data-otp-timer]');
+    if (!timerEl) return;
+    var until = parseInt(timerEl.getAttribute('data-until'), 10) || 0;
+    var remain = Math.round((until - Date.now()) / 1000);
+    if (remain > 0) {
+      var m = Math.floor(remain / 60), s = remain % 60;
+      showToast('تا پایان شمارش معکوس صبر کن؛ ' + faDigits((m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s)) + ' مانده');
+      return;
+    }
+    timerEl.setAttribute('data-until', String(Date.now() + 102000));
+    var lt = scope.querySelector('[data-otp-label-text]');
+    if (lt) lt.textContent = 'ارسال مجدد کد تا';
+    scope.querySelector('[data-otp-resend]').classList.add('disabled');
+    paintOtpTimer(scope, timerEl);
+    showToast('کد جدید به شماره‌ات پیامک شد');
+  }
+  function otpContinue(scope) {
+    var row = scope.querySelector('.otp-row');
+    if (!row) return;
+    var boxes = Array.prototype.slice.call(row.querySelectorAll('.otp-box'));
+    var code = boxes.map(function (b) { return enDigits(b.value).replace(/\D/g, ''); }).join('');
+    if (code.length < boxes.length) {
+      showToast('کد ۵ رقمی را کامل وارد کن');
+      for (var i = 0; i < boxes.length; i++) {
+        if (!boxes[i].value) { boxes[i].focus(); break; }
+      }
+      return;
+    }
+    goTo('10-reset-password');
+  }
+
+  /* ------------------------------ password strength / match ------------------------------ */
+  function strengthScore(val) {
+    var score = 0;
+    if (val.length >= 8) score++;
+    if (/\d/.test(val)) score++;
+    if (/[A-Za-zآ-ی]/.test(val) && val.length >= 10) score++;
+    if (/[^A-Za-z0-9آ-ی\s]/.test(val)) score++;
+    return score;
+  }
+  function updateStrength(input) {
+    var scope = input.closest('.screen') || document;
+    var val = input.value || '';
+    var score = val ? strengthScore(val) : 0;
+    var labels = ['—', 'ضعیف', 'متوسط', 'خوب', 'عالی'];
+    var bars = scope.querySelectorAll('.strength-bars i');
+    bars.forEach(function (b, i) { b.classList.toggle('on', i < score); });
+    var label = scope.querySelector('[data-strength-label]');
+    if (label) label.textContent = labels[score];
+    var hint = scope.querySelector('[data-strength-hint]');
+    if (hint) hint.textContent = score === 0 ? 'حداقل ۸ کاراکتر' : (faDigits(score) + ' از ۴');
+    scope.querySelectorAll('.pass-rule[data-rule]').forEach(function (r) {
+      var kind = r.getAttribute('data-rule');
+      var ok = false;
+      if (kind === 'len') ok = val.length >= 8;
+      else if (kind === 'case') ok = /[A-Z]/.test(val) && /[a-z]/.test(val);
+      else if (kind === 'digit') ok = /\d/.test(val);
+      else if (kind === 'old') ok = val.length >= 8 && val !== '123456';
+      r.classList.toggle('todo', !ok);
+    });
+    var matchInput = scope.querySelector('[data-match-for]');
+    if (matchInput) updateMatch(matchInput);
+  }
+  function updateMatch(repInput) {
+    var targetId = repInput.getAttribute('data-match-for');
+    var target = document.getElementById(targetId);
+    var hint = repInput.closest('.field') ? repInput.closest('.field').querySelector('[data-match-hint]') : null;
+    if (!hint || !target) return;
+    var a = target.value || '', b = repInput.value || '';
+    if (!b) { hint.textContent = ''; hint.className = 'field-hint'; return; }
+    if (a === b) { hint.textContent = 'رمزها یکسان‌اند'; hint.className = 'field-hint ok'; }
+    else { hint.textContent = 'تکرار رمز مطابقت ندارد'; hint.className = 'field-hint bad'; }
+  }
+  function initReset(scope) {
+    var np = scope.querySelector('#new-password');
+    if (np) updateStrength(np);
+    var rp = scope.querySelector('[data-match-for]');
+    if (rp) updateMatch(rp);
+  }
+  function resetSubmit(scope) {
+    var np = scope.querySelector('#new-password');
+    var rp = scope.querySelector('#repeat-password');
+    var val = np ? (np.value || '') : '';
+    if (val.length < 8) { showToast('رمز عبور باید حداقل ۸ کاراکتر باشد'); if (np) np.focus(); return; }
+    if (!(/[A-Z]/.test(val) && /[a-z]/.test(val))) { showToast('رمز عبور باید حرف بزرگ و کوچک داشته باشد'); if (np) np.focus(); return; }
+    if (!/\d/.test(val)) { showToast('رمز عبور باید حداقل یک عدد داشته باشد'); if (np) np.focus(); return; }
+    if (rp && rp.value !== val) { showToast('تکرار رمز با رمز عبور یکسان نیست'); rp.focus(); return; }
+    goTo('11-reset-success');
+  }
+  function initSignup(scope) {
+    var sp = scope.querySelector('#signup-password');
+    if (sp) updateStrength(sp);
+  }
+  function signupSubmit(scope) {
+    var name = (scope.querySelector('#signup-name') || {}).value || '';
+    var phone = enDigits((scope.querySelector('#signup-phone') || {}).value || '').replace(/\D/g, '');
+    var pass = (scope.querySelector('#signup-password') || {}).value || '';
+    var terms = scope.querySelector('#signup-terms');
+    if (!name.trim()) { showToast('نام و نام خانوادگی را وارد کن'); return; }
+    if (phone.length < 10) { showToast('شماره موبایل را کامل وارد کن'); return; }
+    if (pass.length < 8) { showToast('رمز عبور باید حداقل ۸ کاراکتر باشد'); return; }
+    if (terms && !terms.checked) { showToast('برای ثبت‌نام، پذیرش قوانین الزامی است'); return; }
+    goTo('12-home-logged-in');
+  }
+  function loginSubmit(scope) {
+    var passEl = scope.querySelector('#login-password');
+    var val = passEl ? (passEl.value || '').trim() : '';
+    if (!val) { showToast('رمز عبور را وارد کن'); if (passEl) passEl.focus(); return; }
+    if (val === '123456') goTo('12-home-logged-in');
+    else goTo('06-login-error');
+  }
+
+  /* ------------------------------ sorting / filters ------------------------------ */
+  function sortGrid(grid, idx) {
+    var cards = Array.prototype.slice.call(grid.children);
+    cards.forEach(function (c, i) { if (!c.hasAttribute('data-orig-idx')) c.setAttribute('data-orig-idx', String(i)); });
+    if (idx === 0) cards.sort(function (a, b) { return (+a.getAttribute('data-orig-idx')) - (+b.getAttribute('data-orig-idx')); });
+    else if (idx === 1) cards.sort(function (a, b) { return (+a.getAttribute('data-price') || 0) - (+b.getAttribute('data-price') || 0); });
+    else cards.sort(function (a, b) { return (+b.getAttribute('data-price') || 0) - (+a.getAttribute('data-price') || 0); });
+    cards.forEach(function (c) { grid.appendChild(c); });
+  }
+  function cycleSort(el) {
+    var labels = (el.getAttribute('data-sort-cycle') || '').split('|');
+    if (!labels.length) return;
+    var idx = parseInt(el.getAttribute('data-sort-idx') || '0', 10);
+    idx = (idx + 1) % labels.length;
+    el.setAttribute('data-sort-idx', String(idx));
+    var labelEl = el.querySelector('[data-sort-label]') || el;
+    labelEl.textContent = labels[idx];
+    var scope = el.closest('.screen') || document;
+    var grid = scope.querySelector('[data-sort-grid]');
+    if (grid) sortGrid(grid, idx);
+    showToast('مرتب‌سازی: ' + labels[idx]);
+  }
+  function cycleLabel(el) {
+    var labels = (el.getAttribute('data-cycle-labels') || '').split('|');
+    if (!labels.length) return;
+    var idx = parseInt(el.getAttribute('data-cycle-idx') || '0', 10);
+    idx = (idx + 1) % labels.length;
+    el.setAttribute('data-cycle-idx', String(idx));
+    var target = el.querySelector('[data-cycle-label]') || el;
+    target.textContent = labels[idx];
+    showToast('مرتب‌سازی: ' + labels[idx]);
+  }
+  function updateFilterCount(scope) {
+    if (!scope) return;
+    var n = scope.querySelectorAll('.filter-block .chip.active, .filter-block .color-pill.on, .filter-block .toggle input:checked').length;
+    var el = scope.querySelector('[data-filter-count]');
+    if (el) el.textContent = n > 0 ? (faDigits(n) + ' فیلتر فعال') : 'بدون فیلتر';
+  }
+  function resetFilters(scope) {
+    scope.querySelectorAll('.filter-block .chip.active').forEach(function (c) { c.classList.remove('active'); });
+    scope.querySelectorAll('.filter-block .color-pill.on').forEach(function (c) { c.classList.remove('on'); });
+    scope.querySelectorAll('.filter-block .toggle input').forEach(function (i) { i.checked = false; });
+    updateFilterCount(scope);
+    showToast('همهٔ فیلترها پاک شد');
+  }
+
+  /* ------------------------------ reviews ------------------------------ */
+  function submitReview(scope, btn) {
+    var box = btn.closest('.write-review');
+    if (!box) return;
+    var ta = box.querySelector('textarea');
+    var txt = ta ? ta.value.trim() : '';
+    if (!txt) { showToast('اول دیدگاهت رو بنویس'); if (ta) ta.focus(); return; }
+    var starsOn = box.querySelectorAll('.write-stars .icon.on').length || 5;
+    var list = scope.querySelector('[data-reviews-list]');
+    if (list) {
+      var card = document.createElement('article');
+      card.className = 'review-card';
+      card.innerHTML = '<div class="review-head"><span class="avatar">مو</span><div><strong>مونا جعفری</strong><small>همین حالا</small></div>' +
+        '<span class="verified">' + iconSvg('check', 'xs') + ' خرید تأییدشده</span></div>' +
+        '<div class="review-stars"></div><p></p>';
+      var starsHtml = '';
+      for (var s = 0; s < 5; s++) starsHtml += '<svg class="icon ' + (s < starsOn ? 'on ' : '') + '" aria-hidden="true"><use href="#i-star"></use></svg>';
+      card.querySelector('.review-stars').innerHTML = starsHtml;
+      card.querySelector('p').textContent = txt;
+      list.insertBefore(card, list.firstChild);
+    }
+    if (ta) ta.value = '';
+    showToast('دیدگاهت ثبت شد و بعد از تأیید نمایش داده می‌شه');
+  }
+
+  /* ------------------------------ addresses ------------------------------ */
+  function saveAddress(scope, btn) {
+    var form = btn.closest('.addr-form');
+    if (!form) return;
+    var nameEl = form.querySelector('#addr-name');
+    var phoneEl = form.querySelector('#addr-phone');
+    var textEl = form.querySelector('#addr-text');
+    var defEl = form.querySelector('#addr-default');
+    var typeEl = form.querySelector('.addr-type .chip.active');
+    var text = textEl ? textEl.value.trim() : '';
+    if (!text) { showToast('نشانی کامل را وارد کن'); if (textEl) textEl.focus(); return; }
+    var name = nameEl ? nameEl.value.trim() : '';
+    var phone = phoneEl ? phoneEl.value.trim() : '';
+    var type = typeEl ? typeEl.textContent.trim() : 'خانه';
+    var isDefault = defEl && defEl.checked;
+    if (isDefault) {
+      scope.querySelectorAll('.addr-card .badge').forEach(function (b) { b.parentNode.removeChild(b); });
+    }
+    var card = document.createElement('div');
+    card.className = 'addr-card';
+    card.innerHTML = '<span class="pin-box">' + iconSvg('map-pin') + '</span>' +
+      '<div class="addr-main"><div class="addr-line"><strong>' + esc(type) + '</strong>' +
+      (isDefault ? ' <span class="badge badge-soft" style="font-size:9px;min-height:20px">پیش‌فرض</span>' : '') +
+      '</div><p>' + esc(name) + ' · ' + esc(phone) + '<br>' + esc(text) + '</p></div>' +
+      '<div class="addr-actions"><button type="button" data-toast="ویرایش آدرس ' + esc(type) + '" aria-label="ویرایش آدرس">' + iconSvg('edit') + '</button>' +
+      '<button type="button" class="del" data-addr-delete aria-label="حذف آدرس">' + iconSvg('trash') + '</button></div>';
+    form.parentNode.insertBefore(card, form);
+    if (textEl) textEl.value = '';
+    showToast('آدرس جدید ذخیره شد');
+  }
+
+  /* ------------------------------ countdowns ------------------------------ */
+  function paintCountdown(el) {
+    if (!el.getAttribute('data-until')) {
+      var secs = parseInt(el.getAttribute('data-countdown'), 10);
+      if (!(secs > 0)) return;
+      el.setAttribute('data-until', String(Date.now() + secs * 1000));
+    }
+    var remain = Math.max(0, Math.round((parseInt(el.getAttribute('data-until'), 10) - Date.now()) / 1000));
+    var h = Math.floor(remain / 3600), m = Math.floor((remain % 3600) / 60), s = remain % 60;
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    el.textContent = faDigits(p(h) + ':' + p(m) + ':' + p(s));
+  }
+  function startCountdowns(scope) {
+    scope.querySelectorAll('[data-countdown]').forEach(paintCountdown);
+  }
+  setInterval(function () {
+    document.querySelectorAll('.screen[data-screen] [data-countdown]').forEach(paintCountdown);
+    document.querySelectorAll('.screen[data-screen] [data-otp-timer]').forEach(function (el) {
+      if (el.getAttribute('data-until')) paintOtpTimer(el.closest('.screen'), el);
+    });
+  }, 1000);
+
+  /* ------------------------------ hydrate ------------------------------ */
+  function hydrate(scope) {
+    if (!scope) scope = activeScreen();
+    if (!scope) return;
+    var screenEl = (scope.classList && scope.classList.contains('screen')) ? scope : (scope.querySelector('.screen') || scope);
+    var sid = screenEl.getAttribute('data-screen') || '';
+    updateBadges(screenEl);
+    syncHearts(screenEl);
+    updateWishlistNote(screenEl);
+    startCountdowns(screenEl);
+    if (sid === '19-product-detail') {
+      syncPdPrice(screenEl);
+    } else if (sid === '21-cart') {
+      renderCartScreen(screenEl);
+    } else if (sid === '23-checkout') {
+      hydrateCheckout(screenEl);
+    } else if (sid === '24-payment-success') {
+      hydrateSuccess(screenEl);
+    } else if (sid === '26-orders') {
+      hydrateOrders(screenEl);
+    } else if (sid === '27-order-detail') {
+      hydrateOrderDetail(screenEl);
+    } else if (sid === '09-otp-verify') {
+      initOtp(screenEl);
+    } else if (sid === '10-reset-password') {
+      initReset(screenEl);
+    } else if (sid === '07-signup') {
+      initSignup(screenEl);
+    } else if (sid === '18-filters') {
+      updateFilterCount(screenEl);
+    }
+  }
+  window.__goldoniAfterShow = function (scope) { hydrate(scope); };
+  window.__goldoniState = function () {
+    return { cart: JSON.parse(JSON.stringify(cart)), totals: cartTotals(), wish: wish.slice() };
+  };
+
+  /* ------------------------------ click delegation ------------------------------ */
   document.addEventListener('click', function (e) {
-    var toggle = e.target.closest('[data-toggle-password]');
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    /* password eye */
+    var toggle = t.closest('[data-toggle-password]');
     if (toggle) {
       var input = document.getElementById(toggle.getAttribute('data-toggle-password'));
       if (input) {
@@ -1353,92 +2217,471 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
       return;
     }
 
-    var loginBtn = e.target.closest('[data-login-submit]');
+    /* login */
+    var loginBtn = t.closest('[data-login-submit]');
     if (loginBtn) {
-      var pass = document.getElementById('login-password');
-      var value = pass ? (pass.value || '').trim() : '';
-      var target = (value && value !== '123456') ? '06-login-error' : '12-home-logged-in';
-      goTo(target);
+      e.preventDefault();
+      loginSubmit(loginBtn.closest('.screen') || activeScreen());
+      return;
+    }
+
+    /* signup / reset / otp */
+    var signupBtn = t.closest('[data-signup-submit]');
+    if (signupBtn) {
+      e.preventDefault();
+      signupSubmit(signupBtn.closest('.screen') || activeScreen());
+      return;
+    }
+    var resetBtn = t.closest('[data-reset-submit]');
+    if (resetBtn) {
+      e.preventDefault();
+      resetSubmit(resetBtn.closest('.screen') || activeScreen());
+      return;
+    }
+    var otpBtn = t.closest('[data-otp-continue]');
+    if (otpBtn) {
+      e.preventDefault();
+      otpContinue(otpBtn.closest('.screen') || activeScreen());
+      return;
+    }
+    var resendBtn = t.closest('[data-otp-resend]');
+    if (resendBtn) {
+      e.preventDefault();
+      otpResend(resendBtn.closest('.screen') || activeScreen());
+      return;
+    }
+
+    /* product detail */
+    var sp = t.closest('.size-pill[data-size]');
+    if (sp) {
+      var sWrap = sp.closest('.size-pills');
+      sWrap.querySelectorAll('.size-pill').forEach(function (b) { b.classList.toggle('on', b === sp); });
+      syncPdPrice(sp.closest('.screen'));
+      showToast('سایز ' + sp.textContent.trim() + ' — ' + money(parseInt(sp.getAttribute('data-price'), 10)));
+      e.preventDefault();
+      return;
+    }
+    var cp = t.closest('.color-pill[data-color]');
+    if (cp) {
+      var cWrap = cp.closest('.color-pills');
+      cWrap.querySelectorAll('.color-pill').forEach(function (b) { b.classList.toggle('on', b === cp); });
+      var cNote = cp.closest('.screen').querySelector('[data-pd-color-note]');
+      if (cNote) cNote.textContent = cp.getAttribute('data-color') + ' دست‌ساز';
+      showToast('رنگ ' + cp.getAttribute('data-color') + ' انتخاب شد');
+      e.preventDefault();
+      return;
+    }
+    var qd = t.closest('[data-qd]');
+    if (qd) {
+      var qBox = qd.closest('.pd-qty');
+      var qEl = qBox ? qBox.querySelector('[data-pd-qty]') : null;
+      if (qEl) {
+        var cur = parseInt(enDigits(qEl.textContent), 10) || 1;
+        var next = cur + parseInt(qd.getAttribute('data-qd'), 10);
+        if (next > MAX_QTY) { showToast('حداکثر ۱۰ عدد از هر کالا'); next = MAX_QTY; }
+        if (next < 1) { showToast('حداقل تعداد ۱ عدد است'); next = 1; }
+        qEl.textContent = faDigits(next);
+      }
+      e.preventDefault();
+      return;
+    }
+    var th = t.closest('.pd-thumb');
+    if (th) {
+      var tWrap = th.closest('.pd-thumbs');
+      var thumbs = Array.prototype.slice.call(tWrap.querySelectorAll('.pd-thumb'));
+      thumbs.forEach(function (b) { b.classList.toggle('on', b === th); });
+      var idx = thumbs.indexOf(th);
+      var host = tWrap.parentNode;
+      var main = host.querySelector('[data-pd-main]');
+      var ti = th.querySelector('img');
+      if (main && ti) { main.src = ti.src; main.alt = ti.alt; }
+      host.querySelectorAll('[data-pd-dots] i').forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+      showToast(th.getAttribute('data-toast') || 'تصویر انتخاب شد');
+      e.preventDefault();
+      return;
+    }
+    var moreToggle = t.closest('[data-pd-more-toggle]');
+    if (moreToggle) {
+      var mScope = moreToggle.closest('.screen');
+      var more = mScope.querySelector('[data-pd-more]');
+      if (more) {
+        var show = more.hasAttribute('hidden');
+        if (show) more.removeAttribute('hidden'); else more.setAttribute('hidden', '');
+        moreToggle.innerHTML = (show ? 'بستن' : 'بیشتر بخوانید') + ' ' + iconSvg(show ? 'chevron-up' : 'chevron-down', 'xs');
+        showToast(show ? 'توضیحات کامل نمایش داده شد' : 'توضیحات بسته شد');
+      }
+      e.preventDefault();
+      return;
+    }
+    var addBtn = t.closest('[data-add-to-cart]');
+    if (addBtn) {
+      e.preventDefault();
+      addToCartFromDetail(addBtn.closest('.screen'));
+      return;
+    }
+
+    /* cart */
+    var qtyBtn = t.closest('.cart-item [data-qty]');
+    if (qtyBtn) {
+      var qItem = qtyBtn.closest('.cart-item');
+      changeQty(qItem.getAttribute('data-key'), parseInt(qtyBtn.getAttribute('data-qty'), 10));
+      e.preventDefault();
+      return;
+    }
+    var rmBtn = t.closest('[data-cart-remove]');
+    if (rmBtn) {
+      var rItem = rmBtn.closest('.cart-item');
+      removeCartItem(rItem.getAttribute('data-key'));
+      e.preventDefault();
+      return;
+    }
+    var clearBtn = t.closest('[data-cart-clear]');
+    if (clearBtn) {
+      cart = { items: [], promo: null };
+      promoFeedback = null;
+      saveCart();
+      updateBadges(clearBtn.closest('.screen'));
+      redirectTo('22-cart-empty');
+      e.preventDefault();
+      return;
+    }
+    var applyBtn = t.closest('[data-promo-apply]');
+    if (applyBtn) {
+      var pScope = applyBtn.closest('.screen');
+      var pInput = pScope.querySelector('#promo-code');
+      applyPromo(pScope, pInput ? pInput.value : '');
+      e.preventDefault();
+      return;
+    }
+    var promoRm = t.closest('[data-promo-remove]');
+    if (promoRm) {
+      cart.promo = null;
+      promoFeedback = { text: 'کد تخفیف حذف شد', bad: false };
+      saveCart();
+      renderCartScreen(promoRm.closest('.screen'));
+      showToast('کد تخفیف حذف شد');
       e.preventDefault();
       return;
     }
 
-    var gotoEl = e.target.closest('[data-goto]');
-    if (gotoEl) {
+    /* checkout */
+    var payBtn = t.closest('[data-checkout-pay]');
+    if (payBtn) {
       e.preventDefault();
-      goTo(gotoEl.getAttribute('data-goto'));
+      payOrder(payBtn.closest('.screen'));
+      return;
+    }
+    var tp = t.closest('.time-pill');
+    if (tp) {
+      var tList = Array.prototype.slice.call(tp.closest('.time-pills').querySelectorAll('.time-pill'));
+      tList.forEach(function (el) { el.classList.toggle('on', el === tp); });
+      checkoutChoice.time = tList.indexOf(tp);
+      showToast('زمان ارسال: ' + timePillText(tp));
+      return;
+    }
+    var rr = t.closest('.radio-row');
+    if (rr) {
+      var rList = Array.prototype.slice.call(rr.closest('.radio-list').querySelectorAll('.radio-row'));
+      rList.forEach(function (el) { el.classList.toggle('on', el === rr); });
+      checkoutChoice.pay = rList.indexOf(rr);
+      var rc = rr.querySelector('.radio-copy strong');
+      showToast('روش پرداخت: ' + (rc ? rc.textContent.trim() : ''));
       return;
     }
 
-    var toastEl = e.target.closest('[data-toast]');
+    /* wishlist */
+    var heart = t.closest('.heart-btn, .heart-toggle');
+    if (heart && !heart.classList.contains('locked')) {
+      var hid = heart.getAttribute('data-wish-id');
+      if (hid) toggleWish(hid);
+      e.preventDefault();
+      return;
+    }
+    var addAllBtn = t.closest('[data-add-all-wish]');
+    if (addAllBtn) {
+      addAllWish(addAllBtn.closest('.screen'));
+      e.preventDefault();
+      return;
+    }
+
+    /* orders */
+    var orderTab = t.closest('[data-order-filter]');
+    if (orderTab) {
+      var f = orderTab.getAttribute('data-order-filter');
+      applyOrderFilter(orderTab.closest('.screen'), f);
+      var fNames = { all: 'همهٔ سفارش‌ها', current: 'سفارش‌های جاری', done: 'تحویل‌شده‌ها', canceled: 'لغوشده‌ها' };
+      showToast('نمایش: ' + (fNames[f] || f));
+      return;
+    }
+    var cancelBtn = t.closest('[data-cancel-order]');
+    if (cancelBtn) {
+      var cScope = cancelBtn.closest('.screen');
+      var cBadge = cScope.querySelector('.row.between .badge');
+      if (cBadge) { cBadge.textContent = 'لغو شده'; cBadge.className = 'badge badge-danger'; }
+      cancelBtn.setAttribute('disabled', 'disabled');
+      cancelBtn.textContent = 'درخواست لغو ثبت شد';
+      cancelBtn.style.opacity = '.65';
+      showToast('درخواست لغو سفارش ثبت شد');
+      return;
+    }
+
+    /* reviews */
+    var starBtn = t.closest('.write-stars .icon');
+    if (starBtn) {
+      var row = starBtn.closest('.write-stars');
+      var all = Array.prototype.slice.call(row.querySelectorAll('.icon'));
+      var si = all.indexOf(starBtn);
+      all.forEach(function (s, i) { s.classList.toggle('on', i <= si); });
+      showToast('امتیاز ' + faDigits(si + 1) + ' از ۵');
+      e.preventDefault();
+      return;
+    }
+    var reviewBtn = t.closest('[data-review-submit]');
+    if (reviewBtn) {
+      e.preventDefault();
+      submitReview(reviewBtn.closest('.screen'), reviewBtn);
+      return;
+    }
+
+    /* active filter chips (14, 16) */
+    var afChip = t.closest('.active-filters .chip');
+    if (afChip && !afChip.classList.contains('chip-add')) {
+      if (afChip.hasAttribute('data-chip-remove') || afChip.querySelector('svg')) {
+        afChip.classList.add('chip-removed');
+        showToast('فیلتر حذف شد');
+      } else {
+        afChip.classList.toggle('active');
+      }
+      e.preventDefault();
+      return;
+    }
+
+    /* filter page chips (18) */
+    var filterChip = t.closest('.filter-block .chips .chip, .filter-block .size-grid .chip');
+    if (filterChip) {
+      var fBox = filterChip.closest('.chips, .size-grid');
+      if (fBox && fBox.hasAttribute('data-single')) {
+        var was = filterChip.classList.contains('active');
+        fBox.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+        if (!was) filterChip.classList.add('active');
+      } else {
+        filterChip.classList.toggle('active');
+      }
+      updateFilterCount(filterChip.closest('.screen'));
+      e.preventDefault();
+      return;
+    }
+    var filterColor = t.closest('.filter-block .color-pill');
+    if (filterColor) {
+      var colBox = filterColor.closest('.color-pills');
+      var was2 = filterColor.classList.contains('on');
+      colBox.querySelectorAll('.color-pill').forEach(function (c) { c.classList.remove('on'); });
+      if (!was2) filterColor.classList.add('on');
+      updateFilterCount(filterColor.closest('.screen'));
+      e.preventDefault();
+      return;
+    }
+    var filterReset = t.closest('[data-filter-reset]');
+    if (filterReset) {
+      resetFilters(filterReset.closest('.screen'));
+      e.preventDefault();
+      return;
+    }
+
+    /* sort & label cycles */
+    var sortEl = t.closest('[data-sort-cycle]');
+    if (sortEl) {
+      cycleSort(sortEl);
+      e.preventDefault();
+      return;
+    }
+    var cycEl = t.closest('[data-cycle-labels]');
+    if (cycEl) {
+      cycleLabel(cycEl);
+      e.preventDefault();
+      return;
+    }
+
+    /* search history */
+    var removeRow = t.closest('[data-remove-row]');
+    if (removeRow) {
+      var hRow = removeRow.closest('.history-row');
+      if (hRow) hRow.parentNode.removeChild(hRow);
+      showToast(removeRow.getAttribute('data-toast') || 'حذف شد');
+      e.preventDefault();
+      return;
+    }
+    var clearHist = t.closest('[data-clear-history]');
+    if (clearHist) {
+      var histScope = clearHist.closest('.screen');
+      var hist = histScope.querySelector('.search-history');
+      if (hist) hist.innerHTML = '';
+      showToast('تاریخچهٔ جست‌وجو پاک شد');
+      e.preventDefault();
+      return;
+    }
+
+    /* addresses */
+    var scrollBtn = t.closest('[data-scroll-to]');
+    if (scrollBtn) {
+      var scScope = scrollBtn.closest('.screen');
+      var sel = scrollBtn.getAttribute('data-scroll-to');
+      var targetEl = scScope ? scScope.querySelector(sel) : null;
+      if (targetEl) {
+        if (targetEl.scrollIntoView) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var f = targetEl.querySelector('textarea, input');
+        if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) { f.focus(); } }, 260);
+        showToast(sel === '.write-review' ? 'دیدگاهت رو پایین همین صفحه بنویس' : 'فرم آدرس جدید پایین صفحه آماده است');
+      }
+      e.preventDefault();
+      return;
+    }
+    var typeChip = t.closest('.addr-type .chip');
+    if (typeChip) {
+      typeChip.closest('.addr-type').querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === typeChip); });
+      showToast('نوع آدرس: ' + typeChip.textContent.trim());
+      return;
+    }
+    var addrDel = t.closest('[data-addr-delete]');
+    if (addrDel) {
+      var card = addrDel.closest('.addr-card');
+      if (card) card.parentNode.removeChild(card);
+      showToast('آدرس حذف شد');
+      e.preventDefault();
+      return;
+    }
+    var addrSave = t.closest('[data-addr-save]');
+    if (addrSave) {
+      e.preventDefault();
+      saveAddress(addrSave.closest('.screen'), addrSave);
+      return;
+    }
+
+    /* logout */
+    var logoutEl = t.closest('[data-logout]');
+    if (logoutEl) {
+      cart = { items: [], promo: null };
+      wish = [];
+      promoFeedback = null;
+      saveCart();
+      saveWish();
+      updateBadges(logoutEl.closest('.screen'));
+      e.preventDefault();
+      goTo('04-pre-login-home');
+      return;
+    }
+
+    /* copy */
+    var copyEl = t.closest('[data-copy]');
+    if (copyEl) {
+      var text = copyEl.getAttribute('data-copy');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
+      } catch (err) {}
+      showToast('کد پیگیری ' + text + ' کپی شد');
+      e.preventDefault();
+      return;
+    }
+
+    /* generic toast */
+    var toastEl = t.closest('[data-toast]');
     if (toastEl) {
       showToast(toastEl.getAttribute('data-toast'));
       e.preventDefault();
       return;
     }
 
-    var copyEl = e.target.closest('[data-copy]');
-    if (copyEl) {
-      var text = copyEl.getAttribute('data-copy');
-      showToast('کد پیگیری: ' + text + ' — برای کپی، انگشتت را روی کد نگه دار');
+    /* generic navigation */
+    var gotoEl = t.closest('[data-goto]');
+    if (gotoEl) {
       e.preventDefault();
+      goTo(gotoEl.getAttribute('data-goto'));
       return;
-    }
-
-    var qtyBtn = e.target.closest('[data-qty]');
-    if (qtyBtn) {
-      var box = qtyBtn.closest('.qty');
-      var valEl = box ? box.querySelector('span') : null;
-      if (valEl) {
-        var map = { '۰': 0, '۱': 1, '۲': 2, '۳': 3, '۴': 4, '۵': 5, '۶': 6, '۷': 7, '۸': 8, '۹': 9 };
-        var cur = 0;
-        valEl.textContent.split('').forEach(function (ch) { if (ch in map) cur = cur * 10 + map[ch]; });
-        cur = Math.max(1, cur + parseInt(qtyBtn.getAttribute('data-qty'), 10));
-        valEl.textContent = String(cur).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
-        showToast('تعداد کالا به‌روزرسانی شد');
-      }
-      e.preventDefault();
-      return;
-    }
-
-    var heart = e.target.closest('.heart-btn:not(.locked)');
-    if (heart && !heart.hasAttribute('data-goto') && !heart.hasAttribute('data-toast')) {
-      heart.classList.toggle('active');
-      var ic = heart.querySelector('use');
-      if (ic) ic.setAttribute('href', '#i-heart');
-      showToast(heart.classList.contains('active') ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
-      e.preventDefault();
-      return;
-    }
-
-    var starBtn = e.target.closest('.write-stars .icon');
-    if (starBtn) {
-      var row = starBtn.closest('.write-stars');
-      var all = Array.prototype.slice.call(row.querySelectorAll('.icon'));
-      var idx = all.indexOf(starBtn);
-      all.forEach(function (s, i) { s.classList.toggle('on', i <= idx); });
     }
   });
 
+  /* ------------------------------ input / key / change / paste ------------------------------ */
   document.addEventListener('input', function (e) {
-    var otp = e.target.closest('.otp-row');
-    if (otp) {
-      var boxes = Array.prototype.slice.call(otp.querySelectorAll('.otp-box'));
-      var v = (e.target.value || '').trim();
-      boxes.forEach(function (b, i) { b.textContent = v[i] || ''; b.classList.toggle('filled', !!v[i]); });
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('otp-box')) {
+      var row = t.closest('.otp-row');
+      var boxes = Array.prototype.slice.call(row.querySelectorAll('.otp-box'));
+      var bi = boxes.indexOf(t);
+      var v = enDigits(t.value).replace(/\D/g, '');
+      if (v.length > 1) v = v.slice(-1);
+      t.value = v ? faDigits(v) : '';
+      t.classList.toggle('filled', !!v);
+      if (v && bi < boxes.length - 1) boxes[bi + 1].focus();
+      return;
     }
-    var pass = e.target.closest('[data-strength]');
-    if (pass) {
-      var bars = document.querySelectorAll('.strength-bars i');
-      var score = 0;
-      var val = pass.value || '';
-      if (val.length >= 8) score++;
-      if (/[0-9]/.test(val)) score++;
-      if (/[A-Za-zآ-ی]/.test(val) && val.length >= 10) score++;
-      if (/[^A-Za-z0-9آ-ی]/.test(val)) score++;
-      bars.forEach(function (b, i) { b.classList.toggle('on', i < score); });
+    if (t.hasAttribute('data-strength')) { updateStrength(t); return; }
+    if (t.hasAttribute('data-match-for')) { updateMatch(t); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('otp-box') && e.key === 'Backspace' && !t.value) {
+      var row = t.closest('.otp-row');
+      var boxes = Array.prototype.slice.call(row.querySelectorAll('.otp-box'));
+      var i = boxes.indexOf(t);
+      if (i > 0) {
+        e.preventDefault();
+        boxes[i - 1].value = '';
+        boxes[i - 1].classList.remove('filled');
+        boxes[i - 1].focus();
+      }
+      return;
+    }
+    if (e.key === 'Enter' && t.id === 'promo-code') {
+      e.preventDefault();
+      var pScope = t.closest('.screen');
+      applyPromo(pScope, t.value);
+      return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && t.hasAttribute && (t.hasAttribute('data-sort-cycle') || t.hasAttribute('data-cycle-labels'))) {
+      if (t.tagName !== 'BUTTON') {
+        e.preventDefault();
+        if (t.hasAttribute('data-sort-cycle')) cycleSort(t); else cycleLabel(t);
+      }
     }
   });
+
+  document.addEventListener('paste', function (e) {
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('otp-box')) return;
+    var txt = (e.clipboardData || window.clipboardData).getData('text') || '';
+    var digits = enDigits(txt).replace(/\D/g, '');
+    if (!digits) return;
+    e.preventDefault();
+    var row = t.closest('.otp-row');
+    var boxes = Array.prototype.slice.call(row.querySelectorAll('.otp-box'));
+    var start = boxes.indexOf(t);
+    if (digits.length >= boxes.length) start = 0;
+    for (var k = 0; k < digits.length && start + k < boxes.length; k++) {
+      boxes[start + k].value = faDigits(digits[k]);
+      boxes[start + k].classList.add('filled');
+    }
+    var nx = boxes[Math.min(boxes.length - 1, start + digits.length)];
+    if (nx) nx.focus();
+  });
+
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.filter-block .toggle')) {
+      updateFilterCount(t.closest('.screen'));
+    }
+  });
+
+  /* ------------------------------ boot ------------------------------ */
+  function boot() {
+    if (window.__goldoniGo) return; /* deck mode hydrates through __goldoniAfterShow */
+    var scope = document.querySelector('main.screen[data-screen]') || activeScreen();
+    if (scope) hydrate(scope);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 
 </script>
