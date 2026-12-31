@@ -1,0 +1,132 @@
+/* گُلدونی — رفتارهای کوچک پروتوتایپ */
+(function () {
+  var toastTimer = null;
+
+  function showToast(message, host) {
+    var scope = host || document.querySelector('.screen') || document.body;
+    var el = scope.querySelector(':scope > .toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'toast';
+      scope.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+  window.__goldoniToast = showToast;
+
+  function goTo(target) {
+    if (window.__goldoniGo) {
+      window.__goldoniGo(target);
+    }
+    /*STANDALONE_NAV_START*/
+    else {
+      window.location.href = target + '.html';
+    }
+    /*STANDALONE_NAV_END*/
+  }
+
+  document.addEventListener('click', function (e) {
+    var toggle = e.target.closest('[data-toggle-password]');
+    if (toggle) {
+      var input = document.getElementById(toggle.getAttribute('data-toggle-password'));
+      if (input) {
+        var hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        var use = toggle.querySelector('use');
+        if (use) use.setAttribute('href', hidden ? '#i-eye-off' : '#i-eye');
+        toggle.setAttribute('aria-label', hidden ? 'مخفی کردن رمز' : 'نمایش رمز');
+      }
+      e.preventDefault();
+      return;
+    }
+
+    var loginBtn = e.target.closest('[data-login-submit]');
+    if (loginBtn) {
+      var pass = document.getElementById('login-password');
+      var value = pass ? (pass.value || '').trim() : '';
+      var target = (value && value !== '123456') ? '06-login-error' : '12-home-logged-in';
+      goTo(target);
+      e.preventDefault();
+      return;
+    }
+
+    var gotoEl = e.target.closest('[data-goto]');
+    if (gotoEl) {
+      e.preventDefault();
+      goTo(gotoEl.getAttribute('data-goto'));
+      return;
+    }
+
+    var toastEl = e.target.closest('[data-toast]');
+    if (toastEl) {
+      showToast(toastEl.getAttribute('data-toast'));
+      e.preventDefault();
+      return;
+    }
+
+    var copyEl = e.target.closest('[data-copy]');
+    if (copyEl) {
+      var text = copyEl.getAttribute('data-copy');
+      showToast('کد پیگیری: ' + text + ' — برای کپی، انگشتت را روی کد نگه دار');
+      e.preventDefault();
+      return;
+    }
+
+    var qtyBtn = e.target.closest('[data-qty]');
+    if (qtyBtn) {
+      var box = qtyBtn.closest('.qty');
+      var valEl = box ? box.querySelector('span') : null;
+      if (valEl) {
+        var map = { '۰': 0, '۱': 1, '۲': 2, '۳': 3, '۴': 4, '۵': 5, '۶': 6, '۷': 7, '۸': 8, '۹': 9 };
+        var cur = 0;
+        valEl.textContent.split('').forEach(function (ch) { if (ch in map) cur = cur * 10 + map[ch]; });
+        cur = Math.max(1, cur + parseInt(qtyBtn.getAttribute('data-qty'), 10));
+        valEl.textContent = String(cur).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+        showToast('تعداد کالا به‌روزرسانی شد');
+      }
+      e.preventDefault();
+      return;
+    }
+
+    var heart = e.target.closest('.heart-btn:not(.locked)');
+    if (heart && !heart.hasAttribute('data-goto') && !heart.hasAttribute('data-toast')) {
+      heart.classList.toggle('active');
+      var ic = heart.querySelector('use');
+      if (ic) ic.setAttribute('href', '#i-heart');
+      showToast(heart.classList.contains('active') ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
+      e.preventDefault();
+      return;
+    }
+
+    var starBtn = e.target.closest('.write-stars .icon');
+    if (starBtn) {
+      var row = starBtn.closest('.write-stars');
+      var all = Array.prototype.slice.call(row.querySelectorAll('.icon'));
+      var idx = all.indexOf(starBtn);
+      all.forEach(function (s, i) { s.classList.toggle('on', i <= idx); });
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var otp = e.target.closest('.otp-row');
+    if (otp) {
+      var boxes = Array.prototype.slice.call(otp.querySelectorAll('.otp-box'));
+      var v = (e.target.value || '').trim();
+      boxes.forEach(function (b, i) { b.textContent = v[i] || ''; b.classList.toggle('filled', !!v[i]); });
+    }
+    var pass = e.target.closest('[data-strength]');
+    if (pass) {
+      var bars = document.querySelectorAll('.strength-bars i');
+      var score = 0;
+      var val = pass.value || '';
+      if (val.length >= 8) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[A-Za-zآ-ی]/.test(val) && val.length >= 10) score++;
+      if (/[^A-Za-z0-9آ-ی]/.test(val)) score++;
+      bars.forEach(function (b, i) { b.classList.toggle('on', i < score); });
+    }
+  });
+})();
