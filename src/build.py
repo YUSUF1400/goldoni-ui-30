@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build the Goldoni 30-screen HTML prototype, page files and Figma-ready index."""
 import base64
+import json
 import os
 import re
 import sys
@@ -115,7 +116,7 @@ def image_data_uris():
     return out
 
 
-def page_html(sid, title, fragment, css_inline, js_inline):
+def page_html(sid, title, fragment, css_inline, js_inline, assets_js=""):
     stamp = f"{fa2(screen_num(sid))} · {title}"
     return f'''<!doctype html>
 <html lang="fa" dir="rtl">
@@ -132,6 +133,7 @@ def page_html(sid, title, fragment, css_inline, js_inline):
 <main class="screen" data-screen="{sid}" aria-label="گُلدونی — {title}">
 {fragment}
 </main>
+{assets_js}
 <script>
 {js_inline}
 </script>
@@ -237,6 +239,7 @@ def build_index(frags):
 
 <div class="deck-toast" id="deck-toast"></div>
 {''.join(templates)}
+<script>window.__GOLDONI_ASSETS = @@ASSETS_JSON@@;</script>
 <script>
 @@PROTO_JS@@
 </script>
@@ -296,6 +299,7 @@ def build_index(frags):
     progress.style.width = ((idx + 1) / SCREENS.length * 100).toFixed(2) + '%';
     sideCounter.textContent = fa(idx + 1) + ' از ۳۰';
     closeSide();
+    if (window.__goldoniAfterShow) {{ try {{ window.__goldoniAfterShow(live); }} catch (e) {{}} }}
   }}
   window.__goldoniGo = function (id) {{
     var idx = SCREENS.findIndex(function (s) {{ return s.id === id; }});
@@ -407,6 +411,8 @@ def main():
     css_inline = build_inline_css()
     js_inline = build_proto_js()
     data_uris = image_data_uris()
+    catalog_imgs = ["plant-ficus.webp", "plant-monstera.webp", "plant-pothos.webp", "soil-cactus.webp"]
+    full_asset_pages = {"21-cart", "27-order-detail"}
 
     frags_index = {}
     total_page_bytes = 0
@@ -415,14 +421,20 @@ def main():
         index_frag = raw.replace("{{A}}", "assets")
         page_frag = re.sub(r"\{\{A\}\}/([a-z0-9\-]+\.webp)", lambda m: data_uris[m.group(1)], raw)
         frags_index[sid] = index_frag
-        html = page_html(sid, title, page_frag, css_inline, js_inline)
+        used = set(catalog_imgs) if sid in full_asset_pages else set()
+        asset_map = {name: data_uris[name] for name in sorted(used) if name in data_uris}
+        assets_js = ("<script>window.__GOLDONI_ASSETS = " + json.dumps(asset_map, ensure_ascii=False) + ";</script>") if asset_map else ""
+        html = page_html(sid, title, page_frag, css_inline, js_inline, assets_js)
         total_page_bytes += len(html.encode("utf-8"))
         with open(os.path.join(PAGES, sid + ".html"), "w", encoding="utf-8") as f:
             f.write(html)
 
     index_js = re.sub(r"\s*/\*STANDALONE_NAV_START\*/.*?/\*STANDALONE_NAV_END\*/", "", js_inline, flags=re.S)
     index_html = build_index(frags_index)
-    index_html = index_html.replace("@@CSS_INLINE@@", css_inline).replace("@@PROTO_JS@@", index_js)
+    index_assets = json.dumps({name: "assets/" + name for name in sorted(data_uris)}, ensure_ascii=False)
+    index_html = (index_html.replace("@@CSS_INLINE@@", css_inline)
+                  .replace("@@PROTO_JS@@", index_js)
+                  .replace("@@ASSETS_JSON@@", index_assets))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_html)
 

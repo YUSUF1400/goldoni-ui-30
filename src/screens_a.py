@@ -40,7 +40,7 @@ def s01_splash():
 def s02_onboarding_1():
     return _screen(f'''
     <div class="onboarding-top">
-      {brand()}
+      {brand(href="04-pre-login-home")}
       {link("04-pre-login-home", "رد شدن", "onboarding-skip")}
     </div>
     <div class="onboard-visual">
@@ -66,7 +66,7 @@ def s02_onboarding_1():
 def s03_onboarding_2():
     return _screen(f'''
     <div class="onboarding-top">
-      {brand()}
+      {brand(href="04-pre-login-home")}
       {link("04-pre-login-home", "رد شدن", "onboarding-skip")}
     </div>
     <div class="onboard-visual" style="height:360px">
@@ -101,7 +101,7 @@ def s04_pre_login_home():
     inner = f'''
     <div class="scroll" style="padding-bottom:18px">
       <div class="home-head">
-        {brand()}
+        {brand(href="04-pre-login-home")}
         {link("05-login", "ورود / ثبت‌نام", "btn btn-primary btn-sm")}
       </div>
       {link("05-login", icon("search") + '<span>دنبال چه گیاهی هستی؟</span><span class="badge badge-line" style="margin-right:auto">جست‌وجو</span>', "search-bar")}
@@ -162,7 +162,7 @@ def s05_login():
     <div class="auth-wrap">
       <div class="auth-top">
         {link("04-pre-login-home", icon("arrow-right"), "icon-btn plain", 'aria-label="بازگشت"')}
-        {brand()}
+        {brand(href="04-pre-login-home")}
       </div>
       <div class="auth-head">
         <h1>خوش برگشتی!</h1>
@@ -202,7 +202,7 @@ def s06_login_error():
     <div class="auth-wrap">
       <div class="auth-top">
         {link("05-login", icon("arrow-right"), "icon-btn plain", 'aria-label="بازگشت به ورود"')}
-        {brand()}
+        {brand(href="04-pre-login-home")}
       </div>
       <div class="auth-head">
         <h1>خوش برگشتی!</h1>
@@ -260,30 +260,30 @@ def s07_signup():
           <label class="field-label" for="signup-name">نام و نام خانوادگی</label>
           <div class="input-wrap">
             {icon("user")}
-            <input class="input" id="signup-name" type="text" placeholder="مثلاً مریم رضایی" autocomplete="name">
+            <input class="input" id="signup-name" type="text" placeholder="مثلاً مونا جعفری" value="مونا جعفری" autocomplete="name">
           </div>
         </div>
         <div class="field">
           <label class="field-label" for="signup-phone">شماره موبایل</label>
           <div class="input-wrap">
             {icon("phone")}
-            <input class="input" id="signup-phone" type="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" autocomplete="tel">
+            <input class="input" id="signup-phone" type="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" value="۰۹۱۲ ۳۴۵ ۶۷۸۹" autocomplete="tel">
           </div>
         </div>
         <div class="field">
           <label class="field-label" for="signup-password">رمز عبور</label>
           <div class="input-wrap">
             {icon("lock")}
-            <input class="input" id="signup-password" type="password" placeholder="حداقل ۸ کاراکتر" data-strength autocomplete="new-password">
+            <input class="input" id="signup-password" type="password" placeholder="حداقل ۸ کاراکتر" value="Goldoni1405" data-strength autocomplete="new-password">
             <button type="button" class="password-toggle" data-toggle-password="signup-password" aria-label="نمایش رمز">{icon("eye")}</button>
           </div>
           <div class="strength-wrap">
-            <div class="strength-bars"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-            <div class="strength-meta"><span>قدرت رمز: <strong>متوسط</strong></span><span>شامل حرف و عدد</span></div>
+            <div class="strength-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+            <div class="strength-meta"><span>قدرت رمز: <strong data-strength-label>خوب</strong></span><span data-strength-hint>۳ از ۴</span></div>
           </div>
         </div>
-        <label class="check-row"><input type="checkbox" checked><span>قوانین و <a href="#" onclick="return false">حریم خصوصی</a> گُلدونی رو خوندم و می‌پذیرم.</span></label>
-        {link("12-home-logged-in", "ثبت‌نام و ورود " + icon("arrow-left", "sm"), "btn btn-primary auth-submit")}
+        <label class="check-row"><input type="checkbox" id="signup-terms" checked><span>قوانین و <a href="#" data-toast="حریم خصوصی: اطلاعات تو فقط برای پردازش و ارسال سفارش استفاده می‌شود">حریم خصوصی</a> گُلدونی رو خوندم و می‌پذیرم.</span></label>
+        <button type="button" class="btn btn-primary auth-submit" data-signup-submit>ثبت‌نام و ورود {icon("arrow-left", "sm")}</button>
       </div>
       <div class="auth-foot">قبلاً حساب داشتی؟ {link("05-login", "وارد شو", "")}</div>
     </div>'''
@@ -298,7 +298,7 @@ def s08_forgot_password():
     <div class="auth-wrap">
       <div class="auth-top">
         {link("05-login", icon("arrow-right"), "icon-btn plain", 'aria-label="بازگشت"')}
-        {brand()}
+        {brand(href="04-pre-login-home")}
       </div>
       <div class="auth-head" style="margin-top:30px">
         <div style="width:62px;height:62px;border-radius:20px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:16px">{icon("key", "lg")}</div>
@@ -329,13 +329,14 @@ def s09_otp_verify():
     boxes = ""
     digits = ["۴", "۲", "۶", "۱", ""]
     for i, d in enumerate(digits):
-        cls = "otp-box filled" if d else "otp-box focus"
-        boxes += f'<div class="{cls}">{d}</div>'
+        cls = "otp-box filled" if d else "otp-box"
+        val = f' value="{d}"' if d else ""
+        boxes += f'<input class="{cls}" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="رقم {fa(i + 1)}"{val}>'
     inner = f'''
     <div class="auth-wrap">
       <div class="auth-top">
         {link("08-forgot-password", icon("arrow-right"), "icon-btn plain", 'aria-label="بازگشت"')}
-        {brand()}
+        {brand(href="04-pre-login-home")}
       </div>
       <div class="auth-head" style="margin-top:28px">
         <h1>کد تأیید رو وارد کن</h1>
@@ -347,10 +348,10 @@ def s09_otp_verify():
           <div class="otp-row">{boxes}</div>
         </div>
         <div class="otp-timer-row">
-          <span>ارسال مجدد کد تا <strong>۰۱:۴۲</strong></span>
-          <button type="button" class="btn-text disabled" data-toast="کد جدید به شماره‌ات پیامک شد">ارسال مجدد</button>
+          <span><span data-otp-label-text>ارسال مجدد کد تا</span> <strong data-otp-timer>۰۱:۴۲</strong></span>
+          <button type="button" class="btn-text disabled" data-otp-resend>ارسال مجدد</button>
         </div>
-        {link("10-reset-password", "تأیید و ادامه " + icon("arrow-left", "sm"), "btn btn-primary auth-submit")}
+        <button type="button" class="btn btn-primary auth-submit" data-otp-continue>تأیید و ادامه {icon("arrow-left", "sm")}</button>
       </div>
       <div class="auth-trust" style="margin-top:22px">{icon("lock")} کد رو با کسی به اشتراک نذار</div>
     </div>'''
@@ -365,7 +366,7 @@ def s10_reset_password():
     <div class="auth-wrap">
       <div class="auth-top">
         {link("09-otp-verify", icon("arrow-right"), "icon-btn plain", 'aria-label="بازگشت"')}
-        {brand()}
+        {brand(href="04-pre-login-home")}
       </div>
       <div class="auth-head" style="margin-top:24px">
         <h1>رمز عبور جدید</h1>
@@ -381,24 +382,25 @@ def s10_reset_password():
           </div>
           <div class="strength-wrap">
             <div class="strength-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-            <div class="strength-meta"><span>قدرت رمز: <strong>خوب</strong></span><span>۳ از ۴</span></div>
+            <div class="strength-meta"><span>قدرت رمز: <strong data-strength-label>خوب</strong></span><span data-strength-hint>۳ از ۴</span></div>
           </div>
         </div>
         <div class="field">
           <label class="field-label" for="repeat-password">تکرار رمز عبور جدید</label>
           <div class="input-wrap">
             {icon("lock")}
-            <input class="input" id="repeat-password" type="password" value="Goldoni1405" autocomplete="new-password">
+            <input class="input" id="repeat-password" type="password" value="Goldoni1405" data-match-for="new-password" autocomplete="new-password">
             <button type="button" class="password-toggle" data-toggle-password="repeat-password" aria-label="نمایش رمز">{icon("eye")}</button>
           </div>
+          <div class="field-hint" data-match-hint></div>
         </div>
         <div class="pass-rules">
-          <div class="pass-rule">{icon("check-circle", "xs")} حداقل ۸ کاراکتر باشد</div>
-          <div class="pass-rule">{icon("check-circle", "xs")} شامل حرف بزرگ و کوچک باشد</div>
-          <div class="pass-rule">{icon("check-circle", "xs")} شامل عدد باشد</div>
-          <div class="pass-rule todo">{icon("check-circle", "xs")} با رمزهای قبلی تکرار نشود</div>
+          <div class="pass-rule" data-rule="len">{icon("check-circle", "xs")} حداقل ۸ کاراکتر باشد</div>
+          <div class="pass-rule" data-rule="case">{icon("check-circle", "xs")} شامل حرف بزرگ و کوچک باشد</div>
+          <div class="pass-rule" data-rule="digit">{icon("check-circle", "xs")} شامل عدد باشد</div>
+          <div class="pass-rule todo" data-rule="old">{icon("check-circle", "xs")} با رمزهای قبلی تکرار نشود</div>
         </div>
-        {link("11-reset-success", "ثبت رمز جدید " + icon("arrow-left", "sm"), "btn btn-primary auth-submit")}
+        <button type="button" class="btn btn-primary auth-submit" data-reset-submit>ثبت رمز جدید {icon("arrow-left", "sm")}</button>
       </div>
     </div>'''
     return _screen(inner)

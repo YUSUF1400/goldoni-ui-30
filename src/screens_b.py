@@ -17,7 +17,7 @@ def s12_home_logged_in():
     inner = f'''
     <div class="scroll" style="padding-bottom:16px">
       <div class="home-head">
-        <div class="home-greet">پنجشنبه، ۱۰ دی<span style="display:block;font-size:10px;color:var(--muted);margin-bottom:2px">صبحت بخیر</span><strong>سلام، مریم</strong></div>
+        <div class="home-greet">پنجشنبه، ۱۰ دی<span style="display:block;font-size:10px;color:var(--muted);margin-bottom:2px">صبحت بخیر</span><strong>سلام، مونا</strong></div>
         <div class="home-head-actions">
           <button type="button" class="icon-btn" data-toast="اعلان تازه‌ای نداری" aria-label="اعلان‌ها" style="position:relative">{icon("bell")}<span class="dot"></span></button>
           {link("25-profile", '<span style="width:32px;height:32px;border-radius:11px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center">مر</span>', "icon-btn plain", 'aria-label="حساب کاربری"')}
@@ -46,7 +46,7 @@ def s12_home_logged_in():
       </div>
       <div class="season-strip">
         <h2>{icon("tag", "sm")} پیشنهاد ویژه</h2>
-        <span class="timer">{icon("clock", "xs")} تا پایان: ۰۲:۱۴:۳۶</span>
+        <span class="timer">{icon("clock", "xs")} تا پایان: <span data-countdown="8076">۰۲:۱۴:۳۶</span></span>
       </div>
       <div class="h-scroll">
         {mini_product("فیکوس الاستیکا", "plant-ficus.webp", "۶۸۵٬۰۰۰", badge=("٪۱۳", "badge-terra"))}
@@ -108,18 +108,18 @@ def s14_category_list():
     {appbar("گیاهان آپارتمانی", back="13-categories", subtitle="۲۴ محصول", right=f'<button type="button" class="icon-btn plain" {go("18-filters")} aria-label="فیلترها">{icon("sliders")}</button>')}
     <div class="scroll" style="padding-top:2px">
       <div class="active-filters">
-        <span class="chip active">زیر ۱ میلیون تومان {icon("x", "xs")}</span>
-        <span class="chip soft">نگهداری آسان</span>
+        <button type="button" class="chip active" data-chip-remove>زیر ۱ میلیون تومان {icon("x", "xs")}</button>
+        <button type="button" class="chip soft" data-chip-toggle>نگهداری آسان</button>
         <button type="button" class="chip chip-add" {go("18-filters")}>{icon("plus", "xs")} فیلتر جدید</button>
       </div>
       <div class="list-head-row">
         <span class="list-count">نمایش ۴ تا از ۲۴ گیاه</span>
         <div class="row gap-8">
-          <button type="button" class="sort-btn" {go("18-filters")}>{icon("sort", "sm")} پرفروش‌ترین {icon("chevron-down", "xs")}</button>
+          <button type="button" class="sort-btn" data-sort-cycle="پرفروش‌ترین|ارزان‌ترین|گران‌ترین">{icon("sort", "sm")} <span data-sort-label>پرفروش‌ترین</span> {icon("chevron-down", "xs")}</button>
           <button type="button" class="filter-btn" {go("18-filters")}>{icon("sliders", "sm")} فیلترها</button>
         </div>
       </div>
-      <div class="product-grid">
+      <div class="product-grid" data-sort-grid>
         {product_card("فیکوس الاستیکا", "plant-ficus.webp", "۶۸۵٬۰۰۰", "۷۹۰٬۰۰۰", badge="٪۱۳", rating="۴٫۸", count="۱۲۴", heart="به علاقه‌مندی‌ها اضافه شد")}
         {product_card("برگ انجیری مونسترا", "plant-monstera.webp", "۸۹۰٬۰۰۰", cat="گیاه آپارتمانی", badge="پرفروش", badge_cls="badge-green", rating="۴٫۹", count="۸۶", heart="به علاقه‌مندی‌ها اضافه شد")}
         {product_card("زاموفیلیا مشکی", "plant-zamiifolia.webp", "۴۲۰٬۰۰۰", cat="مقاوم به کم‌نور", rating="۴٫۸", count="۵۷", heart="به علاقه‌مندی‌ها اضافه شد")}
@@ -144,7 +144,7 @@ def s15_search():
     for q in history:
         hist_html += f'''<div class="history-row">
           {link("16-search-results", icon("clock") + f'<span>{q}</span>', "row grow", 'style="gap:9px;min-height:44px"')}
-          <button type="button" class="btn-x" data-toast="از تاریخچه حذف شد" aria-label="حذف">{icon("x", "sm")}</button>
+          <button type="button" class="btn-x" data-remove-row data-toast="از تاریخچه حذف شد" aria-label="حذف">{icon("x", "sm")}</button>
         </div>'''
     tags = ["پتوس نئون", "سانسوریا", "مونسترا", "گلدان سرامیکی", "کود مایع", "آبپاش برنجی"]
     tags_html = "".join(f'<a class="trend-tag" {go("16-search-results")}>{q}</a>' for q in tags)
@@ -157,7 +157,7 @@ def s15_search():
     <div class="scroll">
       <div class="row between">
         <h2 class="search-title" style="margin:0">جست‌وجوهای اخیر</h2>
-        <button type="button" class="btn-text" data-toast="تاریخچهٔ جست‌وجو پاک شد">پاک کردن همه</button>
+        <button type="button" class="btn-text" data-clear-history>پاک کردن همه</button>
       </div>
       <div class="search-history" style="margin-top:4px">{hist_html}</div>
       <h2 class="search-title">پرتکرارترین جست‌وجوها</h2>
@@ -192,14 +192,14 @@ def s16_search_results():
     <div class="scroll" style="padding-top:2px">
       <div class="search-result-meta">
         <h2>۲۴ نتیجه برای «آپارتمانی»</h2>
-        <span>پرفروش‌ترین {icon("chevron-down", "xs")}</span>
+        <span role="button" tabindex="0" data-sort-cycle="پرفروش‌ترین|ارزان‌ترین|گران‌ترین" style="cursor:pointer"><span data-sort-label>پرفروش‌ترین</span> {icon("chevron-down", "xs")}</span>
       </div>
       <div class="active-filters">
-        <span class="chip active">نگهداری آسان {icon("x", "xs")}</span>
-        <span class="chip active">نور غیرمستقیم {icon("x", "xs")}</span>
+        <button type="button" class="chip active" data-chip-remove>نگهداری آسان {icon("x", "xs")}</button>
+        <button type="button" class="chip active" data-chip-remove>نور غیرمستقیم {icon("x", "xs")}</button>
         <button type="button" class="chip chip-add" {go("18-filters")}>{icon("plus", "xs")} فیلتر</button>
       </div>
-      <div class="product-grid">
+      <div class="product-grid" data-sort-grid>
         {product_card("پتوس نئون", "plant-pothos.webp", "۱۸۵٬۰۰۰", old="۲۲۰٬۰۰۰", cat="گیاه رونده", badge="٪۱۶", rating="۴٫۷", count="۹۳", heart="به علاقه‌مندی‌ها اضافه شد")}
         {product_card("زاموفیلیا مشکی", "plant-zamiifolia.webp", "۴۲۰٬۰۰۰", cat="مقاوم به کم‌نور", rating="۴٫۸", count="۵۷", heart="به علاقه‌مندی‌ها اضافه شد")}
         {product_card("سانسوریا شمشیری", "plant-sansevieria.webp", "۳۱۰٬۰۰۰", cat="گیاه مقاوم", rating="۴٫۸", count="۷۱", heart="به علاقه‌مندی‌ها اضافه شد")}
@@ -261,7 +261,7 @@ def s17_search_empty():
 # ---------------------------------------------------------------------------
 def s18_filters():
     inner = f'''
-    {appbar("فیلترها", back="14-category-list", subtitle="۳ فیلتر فعال", right='<button type="button" class="btn-text" data-toast="همهٔ فیلترها پاک شد">پاک کردن</button>')}
+    {appbar("فیلترها", back="14-category-list", subtitle='<span data-filter-count>۳ فیلتر فعال</span>', right='<button type="button" class="btn-text" data-filter-reset>پاک کردن</button>')}
     <div class="scroll" style="padding-top:2px">
       <div class="filter-block">
         <h3>محدوده قیمت <small>تومان</small></h3>
@@ -270,7 +270,7 @@ def s18_filters():
           <span>۱٬۵۰۰٬۰۰۰ تومان</span>
         </div>
         <div class="range-track" aria-hidden="true"><span class="range-fill"></span><span class="range-knob a"></span><span class="range-knob b"></span></div>
-        <div class="chips">
+        <div class="chips" data-single>
           <span class="chip">زیر ۳۰۰ هزار</span>
           <span class="chip active">۳۰۰ تا ۸۰۰ هزار</span>
           <span class="chip">بیش از ۸۰۰ هزار</span>
@@ -302,7 +302,7 @@ def s18_filters():
       </div>
       <div class="filter-block">
         <h3>اندازه گلدان</h3>
-        <div class="size-grid">
+        <div class="size-grid" data-single>
           <span class="chip">کوچک، تا ۱۲ سانتی‌متر</span>
           <span class="chip active">متوسط، ۱۲ تا ۱۸</span>
           <span class="chip">بزرگ، بالای ۱۸</span>

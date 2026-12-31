@@ -11,15 +11,15 @@ def s19_product_detail():
     inner = f'''
     <div class="scroll" style="padding:2px 0 12px">
       <div class="pd-gallery">
-        {img("plant-ficus.webp", "فیکوس الاستیکا در گلدان سفالی دست‌ساز", "")}
+        {img("plant-ficus.webp", "فیکوس الاستیکا در گلدان سفالی دست‌ساز", "", "data-pd-main")}
         <div class="pd-top">
           {link("14-category-list", icon("arrow-right"), "icon-btn", 'aria-label="بازگشت به لیست محصولات"')}
           <div class="pd-actions">
-            <button type="button" class="icon-btn" data-toast="به علاقه‌مندی‌ها اضافه شد" aria-label="افزودن به علاقه‌مندی‌ها">{icon("heart")}</button>
+            <button type="button" class="icon-btn heart-toggle" data-wish-id="ficus" aria-label="افزودن به علاقه‌مندی‌ها">{icon("heart")}</button>
             <button type="button" class="icon-btn" data-toast="لینک محصول کپی شد" aria-label="اشتراک‌گذاری">{icon("share")}</button>
           </div>
         </div>
-        <div class="pd-dots"><i class="on"></i><i></i><i></i></div>
+        <div class="pd-dots" data-pd-dots><i class="on"></i><i></i><i></i></div>
       </div>
       <div class="pd-thumbs">
         <button type="button" class="pd-thumb on" data-toast="تصویر ۱ از ۳">{img("plant-ficus.webp", "نمای اصلی فیکوس")}</button>
@@ -37,24 +37,32 @@ def s19_product_detail():
             </div>
           </div>
           <div class="pd-price">
-            <strong>۶۸۵٬۰۰۰ <small>تومان</small></strong>
-            <span class="old-price">۷۹۰٬۰۰۰ تومان</span>
+            <strong><span data-pd-price>۶۸۵٬۰۰۰</span> <small>تومان</small></strong>
+            <span class="old-price" data-pd-old>۷۹۰٬۰۰۰ تومان</span>
           </div>
         </div>
         <div class="pd-option">
-          <div class="pd-option-head"><span>سایز گلدان</span><small>قطر دهانهٔ گلدان</small></div>
+          <div class="pd-option-head"><span>سایز گلدان</span><small data-pd-size-note>قطر دهانهٔ گلدان</small></div>
           <div class="size-pills">
-            <span class="size-pill">۱۲ سانتی‌متر</span>
-            <span class="size-pill on">۱۶ سانتی‌متر</span>
-            <span class="size-pill">۲۰ سانتی‌متر</span>
+            <button type="button" class="size-pill" data-size="12" data-price="565000" data-old="650000">۱۲ سانتی‌متر</button>
+            <button type="button" class="size-pill on" data-size="16" data-price="685000" data-old="790000">۱۶ سانتی‌متر</button>
+            <button type="button" class="size-pill" data-size="20" data-price="845000" data-old="975000">۲۰ سانتی‌متر</button>
           </div>
         </div>
         <div class="pd-option">
-          <div class="pd-option-head"><span>رنگ گلدان</span><small>سفالی دست‌ساز</small></div>
+          <div class="pd-option-head"><span>رنگ گلدان</span><small data-pd-color-note>سفالی دست‌ساز</small></div>
           <div class="color-pills">
-            <span class="color-pill on"><i class="color-dot" style="background:#C56D4D"></i>سفالی</span>
-            <span class="color-pill"><i class="color-dot" style="background:#ECE8E0"></i>شیری</span>
-            <span class="color-pill"><i class="color-dot" style="background:#454C47"></i>ذغالی</span>
+            <button type="button" class="color-pill on" data-color="سفالی"><i class="color-dot" style="background:#C56D4D"></i>سفالی</button>
+            <button type="button" class="color-pill" data-color="شیری"><i class="color-dot" style="background:#ECE8E0"></i>شیری</button>
+            <button type="button" class="color-pill" data-color="ذغالی"><i class="color-dot" style="background:#454C47"></i>ذغالی</button>
+          </div>
+        </div>
+        <div class="pd-option">
+          <div class="pd-option-head"><span>تعداد</span><small>حداکثر ۱۰ عدد</small></div>
+          <div class="qty pd-qty">
+            <button type="button" data-qd="-1" aria-label="کاهش تعداد">{icon("minus", "sm")}</button>
+            <span data-pd-qty>۱</span>
+            <button type="button" data-qd="1" aria-label="افزایش تعداد">{icon("plus", "sm")}</button>
           </div>
         </div>
         <div class="care-grid">
@@ -64,13 +72,14 @@ def s19_product_detail():
         </div>
         <div class="pd-desc">
           <p>فیکوس الاستیکا با برگ‌های پهن و براق، یکی از مقاوم‌ترین گیاهان آپارتمانیه. این گیاه با گلدان سفالی دست‌ساز عرضه می‌شه و برای خونه‌هایی با نور غیرمستقیم و تهویهٔ مناسب انتخابی عالیه.</p>
-          <a href="#" onclick="return false" data-toast="توضیحات کامل محصول">بیشتر بخوانید {icon("chevron-down", "xs")}</a>
+          <p data-pd-more hidden>برای تازه‌کارها هم گزینهٔ بی‌دردسریه؛ کافیه هفته‌ای یک بار خاکش رو چک کنی و وقتی خشک شد آبیاریش کنی. برگ‌های گردوغبارگرفته رو با دستمال نمدار تمیز کن تا براق بمونه. برای خونه‌هایی که گربه یا سگ دارن هم بی‌خطره.</p>
+          <a href="#" data-pd-more-toggle>بیشتر بخوانید {icon("chevron-down", "xs")}</a>
         </div>
       </div>
     </div>
     <div class="sticky-cta">
-      <button type="button" class="icon-btn" data-toast="به علاقه‌مندی‌ها اضافه شد" aria-label="علاقه‌مندی">{icon("heart")}</button>
-      <a class="btn btn-primary" {go("21-cart")}>افزودن به سبد خرید {icon("bag", "sm")}</a>
+      <button type="button" class="icon-btn heart-toggle" data-wish-id="ficus" aria-label="علاقه‌مندی">{icon("heart")}</button>
+      <button type="button" class="btn btn-primary" data-add-to-cart>افزودن به سبد خرید {icon("bag", "sm")}</button>
     </div>'''
     return _screen(inner)
 
@@ -91,7 +100,7 @@ def s20_product_reviews():
     for star_no, pct in bars:
         bars_html += f'''<div class="review-bar"><span>{fa(star_no)}</span><span class="bar"><i style="width:{pct}%"></i></span><span>{fa(pct)}٪</span></div>'''
     inner = f'''
-    {appbar("نظرات خریداران", back="19-product-detail", right=f'<button type="button" class="icon-btn plain" data-toast="نظرت رو از پایین صفحه ثبت کن" aria-label="نوشتن نظر">{icon("edit")}</button>')}
+    {appbar("نظرات خریداران", back="19-product-detail", right=f'<button type="button" class="icon-btn plain" data-scroll-to=".write-review" aria-label="نوشتن نظر">{icon("edit")}</button>')}
     <div class="scroll" style="padding-top:2px">
       <div class="review-summary">
         <div class="review-score">
@@ -103,13 +112,13 @@ def s20_product_reviews():
       </div>
       <div class="section-head">
         <h2>دیدگاه‌های خریداران</h2>
-        <span class="more">جدیدترین {icon("chevron-down", "xs")}</span>
+        <span class="more" role="button" tabindex="0" data-cycle-labels="جدیدترین|بیشترین امتیاز" style="cursor:pointer"><span data-cycle-label>جدیدترین</span> {icon("chevron-down", "xs")}</span>
       </div>
-      <div class="col gap-10">
+      <div class="col gap-10" data-reviews-list>
         <article class="review-card">
           <div class="review-head">
             <span class="avatar">مر</span>
-            <div><strong>مریم رضایی</strong><small>۱۲ آذر ۱۴۰۵</small></div>
+            <div><strong>مونا جعفری</strong><small>۱۲ آذر ۱۴۰۵</small></div>
             <span class="verified">{icon("check", "xs")} خرید تأییدشده</span>
           </div>
           <div class="review-stars">{_stars(5)}</div>
@@ -129,9 +138,9 @@ def s20_product_reviews():
         <h3>دیدگاهت رو بنویس</h3>
         <div class="write-stars" aria-label="امتیاز شما">{_stars(5)}</div>
         <div class="input-wrap" style="align-items:flex-start;padding:0 12px;min-height:76px">
-          <textarea class="input" rows="2" placeholder="از تجربه‌ات با این گیاه بنویس..."></textarea>
+          <textarea class="input" rows="2" data-review-text placeholder="از تجربه‌ات با این گیاه بنویس..."></textarea>
         </div>
-        <button type="button" class="btn btn-primary" style="margin-top:10px;min-height:48px" data-toast="دیدگاهت ثبت شد و بعد از تأیید نمایش داده می‌شه">ثبت دیدگاه {icon("arrow-left", "sm")}</button>
+        <button type="button" class="btn btn-primary" style="margin-top:10px;min-height:48px" data-review-submit>ثبت دیدگاه {icon("arrow-left", "sm")}</button>
       </div>
     </div>'''
     return _screen(inner)
@@ -140,55 +149,49 @@ def s20_product_reviews():
 # ---------------------------------------------------------------------------
 # 21 — سبد خرید
 # ---------------------------------------------------------------------------
+def _cart_item_static(name, img_name, opt, price, qty="۱", key=""):
+    return f'''<div class="cart-item" data-key="{key}">
+        <div class="cart-thumb">{img(img_name, name)}</div>
+        <div class="cart-info">
+          <h3>{name}</h3>
+          <span class="cart-opt">{opt}</span>
+          <div class="cart-bottom">
+            <div class="qty">
+              <button type="button" data-qty="-1" aria-label="کاهش تعداد">{icon("minus", "sm")}</button>
+              <span>{qty}</span>
+              <button type="button" data-qty="1" aria-label="افزایش تعداد">{icon("plus", "sm")}</button>
+            </div>
+            <span class="price">{price} <small>تومان</small></span>
+          </div>
+        </div>
+        <button type="button" class="cart-trash" data-cart-remove aria-label="حذف کالا">{icon("trash")}</button>
+      </div>'''
+
+
 def s21_cart():
+    static_items = _cart_item_static("فیکوس الاستیکا", "plant-ficus.webp", "گلدان سفالی · سایز ۱۶ سانتی‌متر", "۶۸۵٬۰۰۰", "۱", "ficus|16|سفالی")
+    static_items += _cart_item_static("خاک کاکتوس و ساکولنت", "soil-cactus.webp", "کیسهٔ ۲ کیلوگرمی", "۹۸٬۰۰۰", "۱", "soil")
     inner = f'''
-    {appbar("سبد خرید", back="14-category-list", subtitle="۲ کالا", right=f'<button type="button" class="btn-text" data-toast="سبد خرید خالی شد">حذف همه</button>')}
+    {appbar("سبد خرید", back="14-category-list", subtitle='<span data-cart-subtitle>۲ کالا</span>', right='<button type="button" class="btn-text" data-cart-clear>حذف همه</button>')}
     <div class="scroll" style="padding-top:2px">
-      <div class="cart-item">
-        <div class="cart-thumb">{img("plant-ficus.webp", "فیکوس الاستیکا")}</div>
-        <div class="cart-info">
-          <h3>فیکوس الاستیکا</h3>
-          <span class="cart-opt">گلدان سفالی · سایز ۱۶ سانتی‌متر</span>
-          <div class="cart-bottom">
-            <div class="qty">
-              <button type="button" data-qty="-1" aria-label="کاهش تعداد">{icon("minus", "sm")}</button>
-              <span>۱</span>
-              <button type="button" data-qty="1" aria-label="افزایش تعداد">{icon("plus", "sm")}</button>
-            </div>
-            <span class="price">۶۸۵٬۰۰۰ <small>تومان</small></span>
-          </div>
+      <div data-cart-list>{static_items}</div>
+      <div data-cart-promo>
+        <div class="promo-applied">
+          <span class="row gap-8">{icon("check-circle")} کد تخفیف <b style="direction:ltr;letter-spacing:.4px">GOL10</b> اعمال شد</span>
+          <span style="display:inline-flex;align-items:center;gap:6px">−۷۸٬۳۰۰ تومان <button type="button" class="btn-text" style="min-height:26px;color:var(--green);padding:0" data-promo-remove aria-label="حذف کد تخفیف">{icon("x", "xs")}</button></span>
         </div>
-        <button type="button" class="cart-trash" data-toast="فیکوس الاستیکا از سبد حذف شد" aria-label="حذف کالا">{icon("trash")}</button>
       </div>
-      <div class="cart-item">
-        <div class="cart-thumb">{img("soil-cactus.webp", "خاک کاکتوس و ساکولنت")}</div>
-        <div class="cart-info">
-          <h3>خاک کاکتوس و ساکولنت</h3>
-          <span class="cart-opt">کیسهٔ ۲ کیلوگرمی</span>
-          <div class="cart-bottom">
-            <div class="qty">
-              <button type="button" data-qty="-1" aria-label="کاهش تعداد">{icon("minus", "sm")}</button>
-              <span>۱</span>
-              <button type="button" data-qty="1" aria-label="افزایش تعداد">{icon("plus", "sm")}</button>
-            </div>
-            <span class="price">۹۸٬۰۰۰ <small>تومان</small></span>
-          </div>
+      <div data-cart-summary>
+        <div class="summary">
+          <div class="summary-row"><span>جمع کالاها (۲ مورد)</span><strong>۷۸۳٬۰۰۰ تومان</strong></div>
+          <div class="summary-row discount"><span>تخفیف کد GOL10</span><strong>−۷۸٬۳۰۰ تومان</strong></div>
+          <div class="summary-row"><span>هزینه ارسال</span><strong>۴۹٬۰۰۰ تومان</strong></div>
+          <div class="summary-row summary-total"><span>مبلغ قابل پرداخت</span><strong>۷۵۳٬۷۰۰ تومان</strong></div>
         </div>
-        <button type="button" class="cart-trash" data-toast="خاک کاکتوس از سبد حذف شد" aria-label="حذف کالا">{icon("trash")}</button>
       </div>
-      <div class="promo-applied">
-        <span class="row gap-8">{icon("check-circle")} کد تخفیف <b style="direction:ltr;letter-spacing:.4px">GOL10</b> اعمال شد</span>
-        <span style="display:inline-flex;align-items:center;gap:6px">−۷۸٬۳۰۰ تومان <button type="button" class="btn-text" style="min-height:26px;color:var(--green);padding:0" data-toast="کد تخفیف حذف شد" aria-label="حذف کد تخفیف">{icon("x", "xs")}</button></span>
-      </div>
-      <div class="summary">
-        <div class="summary-row"><span>جمع کالاها (۲ مورد)</span><strong>۷۸۳٬۰۰۰ تومان</strong></div>
-        <div class="summary-row discount"><span>تخفیف کد GOL10</span><strong>−۷۸٬۳۰۰ تومان</strong></div>
-        <div class="summary-row"><span>هزینه ارسال</span><strong>۴۹٬۰۰۰ تومان</strong></div>
-        <div class="summary-row summary-total"><span>مبلغ قابل پرداخت</span><strong>۷۵۳٬۷۰۰ تومان</strong></div>
-      </div>
-      <div class="ship-progress">
+      <div class="ship-progress" data-cart-ship>
         <p><span>۲۹۵٬۳۰۰ تومان تا ارسال رایگان</span><span>۷۰٪</span></p>
-        <div class="track"><i></i></div>
+        <div class="track"><i style="width:70%"></i></div>
       </div>
       <div class="alert alert-green" style="margin-top:13px">
         {icon("shield", "sm")}
@@ -196,7 +199,7 @@ def s21_cart():
       </div>
     </div>
     <div class="sticky-cta">
-      <div class="cta-price"><small>قابل پرداخت</small><strong>۷۵۳٬۷۰۰ تومان</strong></div>
+      <div class="cta-price"><small>قابل پرداخت</small><strong data-cart-cta>۷۵۳٬۷۰۰ تومان</strong></div>
       <a class="btn btn-primary" {go("23-checkout")}>ادامه و ثبت سفارش {icon("arrow-left", "sm")}</a>
     </div>'''
     return _screen(inner)
@@ -252,7 +255,7 @@ def s23_checkout():
         <div class="address-card selected">
           <span class="pin-box">{icon("map-pin")}</span>
           <div style="flex:1;min-width:0">
-            <strong>مریم رضایی <span class="badge badge-soft" style="font-size:9px;min-height:20px;margin-right:3px">خانه</span></strong>
+            <strong>مونا جعفری <span class="badge badge-soft" style="font-size:9px;min-height:20px;margin-right:3px">خانه</span></strong>
             <p>بیرجند، خیابان معلم، کوچهٔ ۱۲، پلاک ۸، واحد ۲<br>شماره تماس: ۰۹۱۲ ۳۴۵ ۶۷۸۹</p>
           </div>
         </div>
@@ -286,16 +289,18 @@ def s23_checkout():
           </div>
         </div>
       </div>
-      <div class="summary" style="margin-top:15px">
-        <div class="summary-row"><span>جمع کالاها (۲ مورد)</span><strong>۷۸۳٬۰۰۰ تومان</strong></div>
-        <div class="summary-row discount"><span>تخفیف کد GOL10</span><strong>−۷۸٬۳۰۰ تومان</strong></div>
-        <div class="summary-row"><span>هزینه ارسال</span><strong>۴۹٬۰۰۰ تومان</strong></div>
-        <div class="summary-row summary-total"><span>مبلغ قابل پرداخت</span><strong>۷۵۳٬۷۰۰ تومان</strong></div>
+      <div data-checkout-summary>
+        <div class="summary" style="margin-top:15px">
+          <div class="summary-row"><span>جمع کالاها (۲ مورد)</span><strong>۷۸۳٬۰۰۰ تومان</strong></div>
+          <div class="summary-row discount"><span>تخفیف کد GOL10</span><strong>−۷۸٬۳۰۰ تومان</strong></div>
+          <div class="summary-row"><span>هزینه ارسال</span><strong>۴۹٬۰۰۰ تومان</strong></div>
+          <div class="summary-row summary-total"><span>مبلغ قابل پرداخت</span><strong>۷۵۳٬۷۰۰ تومان</strong></div>
+        </div>
       </div>
       <div class="auth-trust" style="margin-top:12px;margin-bottom:6px">{icon("lock")} اطلاعات پرداخت شما رمزنگاری می‌شود</div>
     </div>
     <div class="sticky-cta">
-      <a class="btn btn-primary" {go("24-payment-success")}>{icon("lock", "sm")} پرداخت و ثبت سفارش · ۷۵۳٬۷۰۰ تومان</a>
+      <a class="btn btn-primary" href="24-payment-success.html" data-goto="24-payment-success" data-checkout-pay>{icon("lock", "sm")} <span data-pay-label>پرداخت و ثبت سفارش · ۷۵۳٬۷۰۰ تومان</span></a>
     </div>'''
     return _screen(inner)
 
@@ -313,16 +318,16 @@ def s24_payment_success():
     <div class="success-wrap">
       <div class="success-badge">{icon("check")}</div>
       <h1>سفارش ثبت شد!</h1>
-      <p>ممنون از خریدت، مریم. سفارشت با موفقیت ثبت شد و به‌زودی برای آماده‌سازی گیاه‌هات خبرت می‌کنیم.</p>
+      <p>ممنون از خریدت، مونا. سفارشت با موفقیت ثبت شد و به‌زودی برای آماده‌سازی گیاه‌هات خبرت می‌کنیم.</p>
       <div class="tracking-card">
-        <div><small>کد پیگیری سفارش</small><strong>GD-۱۴۰۵-۲۸۴۱</strong></div>
-        <button type="button" class="copy-ic" data-copy="GD-۱۴۰۵-۲۸۴۱" aria-label="کپی کد پیگیری">{icon("copy")}</button>
+        <div><small>کد پیگیری سفارش</small><strong data-bind="tracking-code">GD-۱۴۰۵-۲۸۴۱</strong></div>
+        <button type="button" class="copy-ic" data-copy="GD-۱۴۰۵-۲۸۴۱" data-copy-bind aria-label="کپی کد پیگیری">{icon("copy")}</button>
       </div>
       <div class="receipt">
-        <div class="receipt-row"><span>زمان تحویل</span><strong>امروز، ۱۶ تا ۲۰</strong></div>
-        <div class="receipt-row"><span>آدرس</span><strong>بیرجند، خیابان معلم، کوچهٔ ۱۲، پلاک ۸، واحد ۲</strong></div>
-        <div class="receipt-row"><span>روش پرداخت</span><strong>پرداخت اینترنتی</strong></div>
-        <div class="receipt-row"><span>مبلغ پرداختی</span><strong style="color:var(--green)">۷۵۳٬۷۰۰ تومان</strong></div>
+        <div class="receipt-row"><span>زمان تحویل</span><strong data-bind="order-time">امروز، ۱۶ تا ۲۰</strong></div>
+        <div class="receipt-row"><span>آدرس</span><strong data-bind="order-address">بیرجند، خیابان معلم، کوچهٔ ۱۲، پلاک ۸، واحد ۲</strong></div>
+        <div class="receipt-row"><span>روش پرداخت</span><strong data-bind="order-payment">پرداخت اینترنتی</strong></div>
+        <div class="receipt-row"><span>مبلغ پرداختی</span><strong data-bind="paid-amount" style="color:var(--green)">۷۵۳٬۷۰۰ تومان</strong></div>
       </div>
       <div class="success-actions">
         {link("27-order-detail", "پیگیری سفارش " + icon("arrow-left", "sm"), "btn btn-primary")}

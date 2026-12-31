@@ -8,6 +8,25 @@ def fa(n):
     return str(n).translate(FA_DIGITS)
 
 
+def price_num(price):
+    s = str(price).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")).replace("٬", "").replace(",", "")
+    digits = "".join(ch for ch in s if ch.isdigit())
+    return int(digits) if digits else 0
+
+
+WISH_IDS = {
+    "فیکوس الاستیکا": "ficus",
+    "فیکوس لیراتا": "ficus-lyrata",
+    "برگ انجیری مونسترا": "monstera",
+    "پتوس نئون": "pothos",
+    "سانسوریا شمشیری": "sansevieria",
+    "زاموفیلیا مشکی": "zamiifolia",
+    "خاک کاکتوس و ساکولنت": "soil",
+    "گلدان سفالی دست‌ساز": "pot",
+    "ست گلدان سرامیکی": "ceramic",
+}
+
+
 def asset(name):
     return "{{A}}/" + name
 
@@ -153,18 +172,20 @@ def appbar(title, back=None, right="", subtitle=None, center=False, extra_cls=""
 
 def product_card(name, img_name, price, old=None, cat="گیاه آپارتمانی", sub=None, badge=None, badge_cls="badge-terra",
                  rating=None, count=None, heart="", heart_active=False, heart_locked=False, target="19-product-detail",
-                 alt=None, extra_attr=""):
+                 alt=None, extra_attr="", wish_id=None):
     alt = alt or name
+    wid = wish_id if wish_id is not None else WISH_IDS.get(name, "")
     badge_html = f'<span class="badge {badge_cls}">{badge}</span>' if badge else ""
     old_html = f'<span class="old-price">{old}</span>' if old else ""
     count_html = '<span class="count">(' + str(count) + ')</span>' if count else ''
     rating_html = f'<span class="rating-line">{icon("star")}<span>{rating}</span>{count_html}</span>' if rating else ""
     sub_html = f'<span class="product-sub">{sub}</span>' if sub else ""
-    hcls = "heart-btn active" if heart_active else ("heart-btn locked" if heart_locked else "heart-btn")
-    heart_ic = "lock" if heart_locked else "heart"
-    href_attr = toast_attr(heart) if heart else ""
-    heart_html = f'<button type="button" class="{hcls}" {href_attr} aria-label="افزودن به علاقه‌مندی‌ها">{icon(heart_ic, "filled" if heart_active else "")}</button>'
-    return f'''<article class="product-card" {extra_attr}>
+    if heart_locked:
+        heart_html = f'<button type="button" class="heart-btn locked" data-goto="05-login" aria-label="ورود برای افزودن به علاقه‌مندی‌ها">{icon("lock")}</button>'
+    else:
+        hcls = "heart-btn active" if heart_active else "heart-btn"
+        heart_html = f'<button type="button" class="{hcls}" data-wish-id="{wid}" aria-pressed="{"true" if heart_active else "false"}" aria-label="افزودن به علاقه‌مندی‌ها">{icon("heart", "filled" if heart_active else "")}</button>'
+    return f'''<article class="product-card" data-product-id="{wid}" data-price="{price_num(price)}" data-img="{img_name}" data-name="{name}" {extra_attr}>
       <a class="product-link" {go(target)}>
         <div class="product-media">
           {img(img_name, alt)}
