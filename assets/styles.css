@@ -1181,3 +1181,22 @@ body.deck { background: #ECE7DE; min-height: 100vh; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
+
+/* --------------------------------------------------------------------------
+   تعاملات پویا — وضعیت‌های نسخهٔ ۱.۱
+   -------------------------------------------------------------------------- */
+.screen [hidden] { display: none !important; }
+.promo-msg { font-size: 10.5px; margin-top: 6px; padding: 0 4px; line-height: 1.7; font-weight: 500; }
+.promo-msg.bad { color: var(--danger); }
+.promo-msg.ok { color: var(--green-2); }
+.field-hint.ok { color: var(--green-2); font-weight: 600; }
+.field-hint.bad { color: var(--danger); font-weight: 600; }
+input.otp-box { text-align: center; padding: 0; font-family: inherit; outline: none; appearance: none; -webkit-appearance: none; caret-color: var(--green); }
+input.otp-box:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(35,91,69,.11); }
+.otp-timer-row .btn-text.disabled { pointer-events: auto; }
+.icon-btn.heart-toggle.on { color: var(--terra); }
+.icon-btn.heart-toggle.on .icon { fill: currentColor; }
+.chip-removed { display: none !important; }
+.toast { white-space: normal; text-align: center; line-height: 1.7; width: max-content; max-width: calc(100% - 36px); }
+.size-pill, .color-pill, .chip, .time-pill, .radio-row, .sort-btn, .orders-tabs .chip { -webkit-tap-highlight-color: transparent; }
+.chip:focus-visible, .size-pill:focus-visible, .color-pill:focus-visible, .sort-btn:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
